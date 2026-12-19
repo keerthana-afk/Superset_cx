@@ -1,0 +1,61 @@
+@'
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Build files
+dist/
+build/
+.vite/
+.cache/
+coverage/
+.next/
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Superset
+superset_home/
+superset.db
+superset_config_docker.py
+
+# Database and backup files
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+*.vhdx
+
+# Credentials
+*.pem
+*.key
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+
+# Windows and OS
+.DS_Store
+Thumbs.db
+desktop.ini
+'@ | Set-Content -Path .gitignore -Encoding ascii

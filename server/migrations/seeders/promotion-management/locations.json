@@ -1,0 +1,2414 @@
+[
+  {
+    "location_name": "Aanwins_AH",
+    "prompt_id": "Aanwins_AH"
+  },
+  {
+    "location_name": "Abbotsford",
+    "prompt_id": "Abbotsford"
+  },
+  {
+    "location_name": "Aeroton",
+    "prompt_id": "Aeroton"
+  },
+  {
+    "location_name": "Alan_Manor",
+    "prompt_id": "Alan_Manor"
+  },
+  {
+    "location_name": "Albertskroon",
+    "prompt_id": "Albertskroon"
+  },
+  {
+    "location_name": "Albertville",
+    "prompt_id": "Albertville"
+  },
+  {
+    "location_name": "Aldarapark",
+    "prompt_id": "Aldarapark"
+  },
+  {
+    "location_name": "Alexander",
+    "prompt_id": "Alexander"
+  },
+  {
+    "location_name": "Alexander_East_Bank",
+    "prompt_id": "Alexander_East_Bank"
+  },
+  {
+    "location_name": "Allandale_Ext",
+    "prompt_id": "Allandale_Ext"
+  },
+  {
+    "location_name": "Allens_Nek_AH",
+    "prompt_id": "Allens_Nek_AH"
+  },
+  {
+    "location_name": "Alsef_AH",
+    "prompt_id": "Alsef_AH"
+  },
+  {
+    "location_name": "Alveda_Ext_2",
+    "prompt_id": "Alveda_Ext_2"
+  },
+  {
+    "location_name": "Amalgam",
+    "prompt_id": "Amalgam"
+  },
+  {
+    "location_name": "Ambot_AH",
+    "prompt_id": "Ambot_AH"
+  },
+  {
+    "location_name": "Amorosa",
+    "prompt_id": "Amorosa"
+  },
+  {
+    "location_name": "Amorosa_AH",
+    "prompt_id": "Amorosa_AH"
+  },
+  {
+    "location_name": "Arena",
+    "prompt_id": "Arena"
+  },
+  {
+    "location_name": "Armadale",
+    "prompt_id": "Armadale"
+  },
+  {
+    "location_name": "Aspen_Hills",
+    "prompt_id": "Aspen_Hills"
+  },
+  {
+    "location_name": "Athol",
+    "prompt_id": "Athol"
+  },
+  {
+    "location_name": "Atholhurst",
+    "prompt_id": "Atholhurst"
+  },
+  {
+    "location_name": "Atholl_Gardens",
+    "prompt_id": "Atholl_Gardens"
+  },
+  {
+    "location_name": "Auckland_Park",
+    "prompt_id": "Auckland_Park"
+  },
+  {
+    "location_name": "Austin_View_AH_Ext",
+    "prompt_id": "Austin_View_AH_Ext"
+  },
+  {
+    "location_name": "Bagleyston",
+    "prompt_id": "Bagleyston"
+  },
+  {
+    "location_name": "Ballindean_AH",
+    "prompt_id": "Ballindean_AH"
+  },
+  {
+    "location_name": "Baragwanath",
+    "prompt_id": "Baragwanath"
+  },
+  {
+    "location_name": "Barbeque_Downs",
+    "prompt_id": "Barbeque_Downs"
+  },
+  {
+    "location_name": "Bassonia",
+    "prompt_id": "Bassonia"
+  },
+  {
+    "location_name": "Batavia",
+    "prompt_id": "Batavia"
+  },
+  {
+    "location_name": "Belgravia",
+    "prompt_id": "Belgravia"
+  },
+  {
+    "location_name": "Bellairspark",
+    "prompt_id": "Bellairspark"
+  },
+  {
+    "location_name": "Bellevue",
+    "prompt_id": "Bellevue"
+  },
+  {
+    "location_name": "Bellevue_East",
+    "prompt_id": "Bellevue_East"
+  },
+  {
+    "location_name": "Benrose",
+    "prompt_id": "Benrose"
+  },
+  {
+    "location_name": "Berario",
+    "prompt_id": "Berario"
+  },
+  {
+    "location_name": "Berea",
+    "prompt_id": "Berea"
+  },
+  {
+    "location_name": "Bergbron",
+    "prompt_id": "Bergbron"
+  },
+  {
+    "location_name": "Bertrams",
+    "prompt_id": "Bertrams"
+  },
+  {
+    "location_name": "Beverley_Gardens",
+    "prompt_id": "Beverley_Gardens"
+  },
+  {
+    "location_name": "Bezuidenhout_Valley",
+    "prompt_id": "Bezuidenhout_Valley"
+  },
+  {
+    "location_name": "Birdhaven",
+    "prompt_id": "Birdhaven"
+  },
+  {
+    "location_name": "Birnam",
+    "prompt_id": "Birnam"
+  },
+  {
+    "location_name": "Blackheath",
+    "prompt_id": "Blackheath"
+  },
+  {
+    "location_name": "Blairgowrie",
+    "prompt_id": "Blairgowrie"
+  },
+  {
+    "location_name": "Bloubosrand",
+    "prompt_id": "Bloubosrand"
+  },
+  {
+    "location_name": "Bordeaux",
+    "prompt_id": "Bordeaux"
+  },
+  {
+    "location_name": "Bordeaux_Ext_2",
+    "prompt_id": "Bordeaux_Ext_2"
+  },
+  {
+    "location_name": "Boskruin",
+    "prompt_id": "Boskruin"
+  },
+  {
+    "location_name": "Bosmont",
+    "prompt_id": "Bosmont"
+  },
+  {
+    "location_name": "Boundary_Park",
+    "prompt_id": "Boundary_Park"
+  },
+  {
+    "location_name": "Boysens",
+    "prompt_id": "Boysens"
+  },
+  {
+    "location_name": "Boysens_Reserve",
+    "prompt_id": "Boysens_Reserve"
+  },
+  {
+    "location_name": "Braampark",
+    "prompt_id": "Braampark"
+  },
+  {
+    "location_name": "Bramley",
+    "prompt_id": "Bramley"
+  },
+  {
+    "location_name": "Bramley_Gardens",
+    "prompt_id": "Bramley_Gardens"
+  },
+  {
+    "location_name": "Bramley_Manor",
+    "prompt_id": "Bramley_Manor"
+  },
+  {
+    "location_name": "Bramley_North",
+    "prompt_id": "Bramley_North"
+  },
+  {
+    "location_name": "Bramley_Park",
+    "prompt_id": "Bramley_Park"
+  },
+  {
+    "location_name": "Bramley_View",
+    "prompt_id": "Bramley_View"
+  },
+  {
+    "location_name": "Breaunanda_Ext_2",
+    "prompt_id": "Breaunanda_Ext_2"
+  },
+  {
+    "location_name": "Brixton",
+    "prompt_id": "Brixton"
+  },
+  {
+    "location_name": "Broadacres",
+    "prompt_id": "Broadacres"
+  },
+  {
+    "location_name": "Bromhof",
+    "prompt_id": "Bromhof"
+  },
+  {
+    "location_name": "Bruma",
+    "prompt_id": "Bruma"
+  },
+  {
+    "location_name": "Brushwood_Haugh_AH",
+    "prompt_id": "Brushwood_Haugh_AH"
+  },
+  {
+    "location_name": "Bryanbrink",
+    "prompt_id": "Bryanbrink"
+  },
+  {
+    "location_name": "Bryanston",
+    "prompt_id": "Bryanston"
+  },
+  {
+    "location_name": "Bryanston_West",
+    "prompt_id": "Bryanston_West"
+  },
+  {
+    "location_name": "Buccleuch",
+    "prompt_id": "Buccleuch"
+  },
+  {
+    "location_name": "Burghersdrop",
+    "prompt_id": "Burghersdrop"
+  },
+  {
+    "location_name": "Bush_Hill_Estate_AH_Ext_1",
+    "prompt_id": "Bush_Hill_Estate_AH_Ext_1"
+  },
+  {
+    "location_name": "BuzzingBee",
+    "prompt_id": "BuzzingBee"
+  },
+  {
+    "location_name": "Carenvale",
+    "prompt_id": "Carenvale"
+  },
+  {
+    "location_name": "Casey_Park",
+    "prompt_id": "Casey_Park"
+  },
+  {
+    "location_name": "Chartwell",
+    "prompt_id": "Chartwell"
+  },
+  {
+    "location_name": "Cheltondale",
+    "prompt_id": "Cheltondale"
+  },
+  {
+    "location_name": "Chislehurston",
+    "prompt_id": "Chislehurston"
+  },
+  {
+    "location_name": "Chloorkop",
+    "prompt_id": "Chloorkop"
+  },
+  {
+    "location_name": "Chrisville",
+    "prompt_id": "Chrisville"
+  },
+  {
+    "location_name": "City_and_Suburban",
+    "prompt_id": "City_and_Suburban"
+  },
+  {
+    "location_name": "City_and_Suburban_Ext_6",
+    "prompt_id": "City_and_Suburban_Ext_6"
+  },
+  {
+    "location_name": "City_and_Suburban_Industrial",
+    "prompt_id": "City_and_Suburban_Industrial"
+  },
+  {
+    "location_name": "City_Deep",
+    "prompt_id": "City_Deep"
+  },
+  {
+    "location_name": "City_West",
+    "prompt_id": "City_West"
+  },
+  {
+    "location_name": "Cleveden",
+    "prompt_id": "Cleveden"
+  },
+  {
+    "location_name": "Cleveland",
+    "prompt_id": "Cleveland"
+  },
+  {
+    "location_name": "Commercia",
+    "prompt_id": "Commercia"
+  },
+  {
+    "location_name": "Comptonville",
+    "prompt_id": "Comptonville"
+  },
+  {
+    "location_name": "Constantia_Kloof",
+    "prompt_id": "Constantia_Kloof"
+  },
+  {
+    "location_name": "Converted_Albertskroon",
+    "prompt_id": "Converted_Albertskroon"
+  },
+  {
+    "location_name": "Converted_Crosby",
+    "prompt_id": "Converted_Crosby"
+  },
+  {
+    "location_name": "Corlette_Gardens",
+    "prompt_id": "Corlette_Gardens"
+  },
+  {
+    "location_name": "Country_Life_Park",
+    "prompt_id": "Country_Life_Park"
+  },
+  {
+    "location_name": "Country_View",
+    "prompt_id": "Country_View"
+  },
+  {
+    "location_name": "Cowdray_Park_Ext_1",
+    "prompt_id": "Cowdray_Park_Ext_1"
+  },
+  {
+    "location_name": "Craighall_Park",
+    "prompt_id": "Craighall_Park"
+  },
+  {
+    "location_name": "Cresta",
+    "prompt_id": "Cresta"
+  },
+  {
+    "location_name": "Creswell_Park",
+    "prompt_id": "Creswell_Park"
+  },
+  {
+    "location_name": "Crosby",
+    "prompt_id": "Crosby"
+  },
+  {
+    "location_name": "Crown_City",
+    "prompt_id": "Crown_City"
+  },
+  {
+    "location_name": "Crown_Gardens",
+    "prompt_id": "Crown_Gardens"
+  },
+  {
+    "location_name": "Crown_North_Ext_1",
+    "prompt_id": "Crown_North_Ext_1"
+  },
+  {
+    "location_name": "Crowthorne",
+    "prompt_id": "Crowthorne"
+  },
+  {
+    "location_name": "Crystal_Gardens_AH",
+    "prompt_id": "Crystal_Gardens_AH"
+  },
+  {
+    "location_name": "Culembeeck_AH",
+    "prompt_id": "Culembeeck_AH"
+  },
+  {
+    "location_name": "Cyrildene",
+    "prompt_id": "Cyrildene"
+  },
+  {
+    "location_name": "Dainfern",
+    "prompt_id": "Dainfern"
+  },
+  {
+    "location_name": "Dainfern_Ridge",
+    "prompt_id": "Dainfern_Ridge"
+  },
+  {
+    "location_name": "Daniel_Brink_Park",
+    "prompt_id": "Daniel_Brink_Park"
+  },
+  {
+    "location_name": "Darrenwood",
+    "prompt_id": "Darrenwood"
+  },
+  {
+    "location_name": "Davidsonville",
+    "prompt_id": "Davidsonville"
+  },
+  {
+    "location_name": "De_Wetshof",
+    "prompt_id": "De_Wetshof"
+  },
+  {
+    "location_name": "Delarey",
+    "prompt_id": "Delarey"
+  },
+  {
+    "location_name": "Denvor",
+    "prompt_id": "Denvor"
+  },
+  {
+    "location_name": "Denvor_Ext_7",
+    "prompt_id": "Denvor_Ext_7"
+  },
+  {
+    "location_name": "Devland",
+    "prompt_id": "Devland"
+  },
+  {
+    "location_name": "Diepkloof_Ext_4",
+    "prompt_id": "Diepkloof_Ext_4"
+  },
+  {
+    "location_name": "Diepmeadow",
+    "prompt_id": "Diepmeadow"
+  },
+  {
+    "location_name": "Diepsloot",
+    "prompt_id": "Diepsloot"
+  },
+  {
+    "location_name": "Discovery",
+    "prompt_id": "Discovery"
+  },
+  {
+    "location_name": "Dobsonville",
+    "prompt_id": "Dobsonville"
+  },
+  {
+    "location_name": "Doornfontein",
+    "prompt_id": "Doornfontein"
+  },
+  {
+    "location_name": "Dorelan",
+    "prompt_id": "Dorelan"
+  },
+  {
+    "location_name": "Douglasdale",
+    "prompt_id": "Douglasdale"
+  },
+  {
+    "location_name": "Dowerglen",
+    "prompt_id": "Dowerglen"
+  },
+  {
+    "location_name": "Droste_Park",
+    "prompt_id": "Droste_Park"
+  },
+  {
+    "location_name": "Dube",
+    "prompt_id": "Dube"
+  },
+  {
+    "location_name": "Dunhill",
+    "prompt_id": "Dunhill"
+  },
+  {
+    "location_name": "Dunkeld_West",
+    "prompt_id": "Dunkeld_West"
+  },
+  {
+    "location_name": "Dunsevern",
+    "prompt_id": "Dunsevern"
+  },
+  {
+    "location_name": "Duxberry",
+    "prompt_id": "Duxberry"
+  },
+  {
+    "location_name": "Eagles_Nest",
+    "prompt_id": "Eagles_Nest"
+  },
+  {
+    "location_name": "East_Town",
+    "prompt_id": "East_Town"
+  },
+  {
+    "location_name": "Eastcliff",
+    "prompt_id": "Eastcliff"
+  },
+  {
+    "location_name": "Eastgate",
+    "prompt_id": "Eastgate"
+  },
+  {
+    "location_name": "Ebony_Park",
+    "prompt_id": "Ebony_Park"
+  },
+  {
+    "location_name": "Edenburg",
+    "prompt_id": "Edenburg"
+  },
+  {
+    "location_name": "Eikenhof",
+    "prompt_id": "Eikenhof"
+  },
+  {
+    "location_name": "Elandspark",
+    "prompt_id": "Elandspark"
+  },
+  {
+    "location_name": "Elcedes",
+    "prompt_id": "Elcedes"
+  },
+  {
+    "location_name": "Eldorado",
+    "prompt_id": "Eldorado"
+  },
+  {
+    "location_name": "Eldorado_Estate",
+    "prompt_id": "Eldorado_Estate"
+  },
+  {
+    "location_name": "Eldorado_Park",
+    "prompt_id": "Eldorado_Park"
+  },
+  {
+    "location_name": "Elec",
+    "prompt_id": "Elec"
+  },
+  {
+    "location_name": "Electron",
+    "prompt_id": "Electron"
+  },
+  {
+    "location_name": "Elladoone",
+    "prompt_id": "Elladoone"
+  },
+  {
+    "location_name": "Elton_Hill",
+    "prompt_id": "Elton_Hill"
+  },
+  {
+    "location_name": "Emdeni",
+    "prompt_id": "Emdeni"
+  },
+  {
+    "location_name": "Emmarentia",
+    "prompt_id": "Emmarentia"
+  },
+  {
+    "location_name": "Emmarentia_Ext_1",
+    "prompt_id": "Emmarentia_Ext_1"
+  },
+  {
+    "location_name": "Ennerdale",
+    "prompt_id": "Ennerdale"
+  },
+  {
+    "location_name": "Ennerdale_South",
+    "prompt_id": "Ennerdale_South"
+  },
+  {
+    "location_name": "Epsomdowns",
+    "prompt_id": "Epsomdowns"
+  },
+  {
+    "location_name": "Erand_AH",
+    "prompt_id": "Erand_AH"
+  },
+  {
+    "location_name": "Erand_Gardens",
+    "prompt_id": "Erand_Gardens"
+  },
+  {
+    "location_name": "Evans_Park",
+    "prompt_id": "Evans_Park"
+  },
+  {
+    "location_name": "Fairland",
+    "prompt_id": "Fairland"
+  },
+  {
+    "location_name": "Fairland_Ext_18",
+    "prompt_id": "Fairland_Ext_18"
+  },
+  {
+    "location_name": "Fairmount",
+    "prompt_id": "Fairmount"
+  },
+  {
+    "location_name": "Fairmount_Ridge",
+    "prompt_id": "Fairmount_Ridge"
+  },
+  {
+    "location_name": "Fairvale",
+    "prompt_id": "Fairvale"
+  },
+  {
+    "location_name": "Fairview",
+    "prompt_id": "Fairview"
+  },
+  {
+    "location_name": "Fairway",
+    "prompt_id": "Fairway"
+  },
+  {
+    "location_name": "Fairwood",
+    "prompt_id": "Fairwood"
+  },
+  {
+    "location_name": "Far_East_bank",
+    "prompt_id": "Far_East_bank"
+  },
+  {
+    "location_name": "Farmall",
+    "prompt_id": "Farmall"
+  },
+  {
+    "location_name": "Fellside",
+    "prompt_id": "Fellside"
+  },
+  {
+    "location_name": "Forbsdale",
+    "prompt_id": "Forbsdale"
+  },
+  {
+    "location_name": "Ferndale",
+    "prompt_id": "Ferndale"
+  },
+  {
+    "location_name": "Ferreiras_Dorp",
+    "prompt_id": "Ferreiras_Dorp"
+  },
+  {
+    "location_name": "Finetown",
+    "prompt_id": "Finetown"
+  },
+  {
+    "location_name": "Fleurhof",
+    "prompt_id": "Fleurhof"
+  },
+  {
+    "location_name": "Floracliff",
+    "prompt_id": "Floracliff"
+  },
+  {
+    "location_name": "Florida",
+    "prompt_id": "Florida"
+  },
+  {
+    "location_name": "Florida_Glen",
+    "prompt_id": "Florida_Glen"
+  },
+  {
+    "location_name": "Florida_Hills",
+    "prompt_id": "Florida_Hills"
+  },
+  {
+    "location_name": "Florida_Lake",
+    "prompt_id": "Florida_Lake"
+  },
+  {
+    "location_name": "Florida_North",
+    "prompt_id": "Florida_North"
+  },
+  {
+    "location_name": "Florida_Park",
+    "prompt_id": "Florida_Park"
+  },
+  {
+    "location_name": "Florida_View",
+    "prompt_id": "Florida_View"
+  },
+  {
+    "location_name": "Fonteinbleau",
+    "prompt_id": "Fonteinbleau"
+  },
+  {
+    "location_name": "Fordsburg",
+    "prompt_id": "Fordsburg"
+  },
+  {
+    "location_name": "Formain",
+    "prompt_id": "Formain"
+  },
+  {
+    "location_name": "Forrest_Hill",
+    "prompt_id": "Forrest_Hill"
+  },
+  {
+    "location_name": "Forrest_Town",
+    "prompt_id": "Forrest_Town"
+  },
+  {
+    "location_name": "Forrest_Town_Ext_1",
+    "prompt_id": "Forrest_Town_Ext_1"
+  },
+  {
+    "location_name": "Founders_Hill",
+    "prompt_id": "Founders_Hill"
+  },
+  {
+    "location_name": "Fourways",
+    "prompt_id": "Fourways"
+  },
+  {
+    "location_name": "Framton",
+    "prompt_id": "Framton"
+  },
+  {
+    "location_name": "Franklin_Rooseveld_Park",
+    "prompt_id": "Franklin_Rooseveld_Park"
+  },
+  {
+    "location_name": "Freedon_Prak",
+    "prompt_id": "Freedon_Prak"
+  },
+  {
+    "location_name": "Gallo_Manor",
+    "prompt_id": "Gallo_Manor"
+  },
+  {
+    "location_name": "George_Goch",
+    "prompt_id": "George_Goch"
+  },
+  {
+    "location_name": "Georginia",
+    "prompt_id": "Georginia"
+  },
+  {
+    "location_name": "Gillview",
+    "prompt_id": "Gillview"
+  },
+  {
+    "location_name": "Glen_Atholl",
+    "prompt_id": "Glen_Atholl"
+  },
+  {
+    "location_name": "Glen_Austin",
+    "prompt_id": "Glen_Austin"
+  },
+  {
+    "location_name": "Glen_Dayson_AH",
+    "prompt_id": "Glen_Dayson_AH"
+  },
+  {
+    "location_name": "Glenanda",
+    "prompt_id": "Glenanda"
+  },
+  {
+    "location_name": "Gleneagles",
+    "prompt_id": "Gleneagles"
+  },
+  {
+    "location_name": "Glenesk",
+    "prompt_id": "Glenesk"
+  },
+  {
+    "location_name": "Glenhazel",
+    "prompt_id": "Glenhazel"
+  },
+  {
+    "location_name": "Gleniffer",
+    "prompt_id": "Gleniffer"
+  },
+  {
+    "location_name": "Glenkay",
+    "prompt_id": "Glenkay"
+  },
+  {
+    "location_name": "Glensan",
+    "prompt_id": "Glensan"
+  },
+  {
+    "location_name": "Glenvista",
+    "prompt_id": "Glenvista"
+  },
+  {
+    "location_name": "Golden_Harvest_AH",
+    "prompt_id": "Golden_Harvest_AH"
+  },
+  {
+    "location_name": "Gourand",
+    "prompt_id": "Gourand"
+  },
+  {
+    "location_name": "Grand_Central",
+    "prompt_id": "Grand_Central"
+  },
+  {
+    "location_name": "Greenside",
+    "prompt_id": "Greenside"
+  },
+  {
+    "location_name": "Greenside_East",
+    "prompt_id": "Greenside_East"
+  },
+  {
+    "location_name": "Greenside_Ext",
+    "prompt_id": "Greenside_Ext"
+  },
+  {
+    "location_name": "Greenstone_Hill",
+    "prompt_id": "Greenstone_Hill"
+  },
+  {
+    "location_name": "Greenstone_Park_Proper",
+    "prompt_id": "Greenstone_Park_Proper"
+  },
+  {
+    "location_name": "Gresswold",
+    "prompt_id": "Gresswold"
+  },
+  {
+    "location_name": "Greymont",
+    "prompt_id": "Greymont"
+  },
+  {
+    "location_name": "Greymont_Ext_1",
+    "prompt_id": "Greymont_Ext_1"
+  },
+  {
+    "location_name": "Grobler_Park",
+    "prompt_id": "Grobler_Park"
+  },
+  {
+    "location_name": "Haddon",
+    "prompt_id": "Haddon"
+  },
+  {
+    "location_name": "Haddon_Ext_1",
+    "prompt_id": "Haddon_Ext_1"
+  },
+  {
+    "location_name": "Halfway_Gardens",
+    "prompt_id": "Halfway_Gardens"
+  },
+  {
+    "location_name": "Halfway_House",
+    "prompt_id": "Halfway_House"
+  },
+  {
+    "location_name": "Halfway_House_Estate_AH",
+    "prompt_id": "Halfway_House_Estate_AH"
+  },
+  {
+    "location_name": "Hamberg",
+    "prompt_id": "Hamberg"
+  },
+  {
+    "location_name": "Harveston_AH",
+    "prompt_id": "Harveston_AH"
+  },
+  {
+    "location_name": "Hawkins_Estate",
+    "prompt_id": "Hawkins_Estate"
+  },
+  {
+    "location_name": "Haylon_Hill_AH",
+    "prompt_id": "Haylon_Hill_AH"
+  },
+  {
+    "location_name": "Headway_Hill",
+    "prompt_id": "Headway_Hill"
+  },
+  {
+    "location_name": "Helderkruin",
+    "prompt_id": "Helderkruin"
+  },
+  {
+    "location_name": "Heriotdale",
+    "prompt_id": "Heriotdale"
+  },
+  {
+    "location_name": "Highlands",
+    "prompt_id": "Highlands"
+  },
+  {
+    "location_name": "Highlands_North",
+    "prompt_id": "Highlands_North"
+  },
+  {
+    "location_name": "Highlands_North_Ext",
+    "prompt_id": "Highlands_North_Ext"
+  },
+  {
+    "location_name": "Homestead_Park",
+    "prompt_id": "Homestead_Park"
+  },
+  {
+    "location_name": "Honey_Hill",
+    "prompt_id": "Honey_Hill"
+  },
+  {
+    "location_name": "Honeydew",
+    "prompt_id": "Honeydew"
+  },
+  {
+    "location_name": "Honeydew_Grove",
+    "prompt_id": "Honeydew_Grove"
+  },
+  {
+    "location_name": "Honeydew_Manor",
+    "prompt_id": "Honeydew_Manor"
+  },
+  {
+    "location_name": "Honeydew_Ridge_Ext_10",
+    "prompt_id": "Honeydew_Ridge_Ext_10"
+  },
+  {
+    "location_name": "Hoogland",
+    "prompt_id": "Hoogland"
+  },
+  {
+    "location_name": "Horison",
+    "prompt_id": "Horison"
+  },
+  {
+    "location_name": "Horison_Ext_1",
+    "prompt_id": "Horison_Ext_1"
+  },
+  {
+    "location_name": "Horison_Park",
+    "prompt_id": "Horison_Park"
+  },
+  {
+    "location_name": "Horison_View",
+    "prompt_id": "Horison_View"
+  },
+  {
+    "location_name": "Houghton_Estate",
+    "prompt_id": "Houghton_Estate"
+  },
+  {
+    "location_name": "Hunters_Hill_AH",
+    "prompt_id": "Hunters_Hill_AH"
+  },
+  {
+    "location_name": "Hurlingham",
+    "prompt_id": "Hurlingham"
+  },
+  {
+    "location_name": "Hurst_Hill",
+    "prompt_id": "Hurst_Hill"
+  },
+  {
+    "location_name": "Hyde_Park",
+    "prompt_id": "Hyde_Park"
+  },
+  {
+    "location_name": "Illovo",
+    "prompt_id": "Illovo"
+  },
+  {
+    "location_name": "Inanda",
+    "prompt_id": "Inanda"
+  },
+  {
+    "location_name": "Inanda_AH",
+    "prompt_id": "Inanda_AH"
+  },
+  {
+    "location_name": "Industria",
+    "prompt_id": "Industria"
+  },
+  {
+    "location_name": "Industria_North",
+    "prompt_id": "Industria_North"
+  },
+  {
+    "location_name": "Industria_West",
+    "prompt_id": "Industria_West"
+  },
+  {
+    "location_name": "InRegion",
+    "prompt_id": "InRegion"
+  },
+  {
+    "location_name": "Ivory_Park",
+    "prompt_id": "Ivory_Park"
+  },
+  {
+    "location_name": "Jabavu",
+    "prompt_id": "Jabavu"
+  },
+  {
+    "location_name": "Jabulani",
+    "prompt_id": "Jabulani"
+  },
+  {
+    "location_name": "Jacanlee",
+    "prompt_id": "Jacanlee"
+  },
+  {
+    "location_name": "Jan_Hofmeyer",
+    "prompt_id": "Jan_Hofmeyer"
+  },
+  {
+    "location_name": "Jeppestown",
+    "prompt_id": "Jeppestown"
+  },
+  {
+    "location_name": "Jeppestown_South",
+    "prompt_id": "Jeppestown_South"
+  },
+  {
+    "location_name": "Joburg_City",
+    "prompt_id": "Joburg_City"
+  },
+  {
+    "location_name": "Joburg_East",
+    "prompt_id": "Joburg_East"
+  },
+  {
+    "location_name": "Joburg_North",
+    "prompt_id": "Joburg_North"
+  },
+  {
+    "location_name": "Joburg_South",
+    "prompt_id": "Joburg_South"
+  },
+  {
+    "location_name": "Johannesburg",
+    "prompt_id": "Johannesburg"
+  },
+  {
+    "location_name": "Johannesburg_North",
+    "prompt_id": "Johannesburg_North"
+  },
+  {
+    "location_name": "Judiths_Paarl",
+    "prompt_id": "Judiths_Paarl"
+  },
+  {
+    "location_name": "Jukskei_Park",
+    "prompt_id": "Jukskei_Park"
+  },
+  {
+    "location_name": "Kelland",
+    "prompt_id": "Kelland"
+  },
+  {
+    "location_name": "Kelly_Ridge",
+    "prompt_id": "Kelly_Ridge"
+  },
+  {
+    "location_name": "Kelvin",
+    "prompt_id": "Kelvin"
+  },
+  {
+    "location_name": "Kenilworth",
+    "prompt_id": "Kenilworth"
+  },
+  {
+    "location_name": "Kensington",
+    "prompt_id": "Kensington"
+  },
+  {
+    "location_name": "Kensington_B",
+    "prompt_id": "Kensington_B"
+  },
+  {
+    "location_name": "Kentview",
+    "prompt_id": "Kentview"
+  },
+  {
+    "location_name": "Kevin_Ridge_Ext_3",
+    "prompt_id": "Kevin_Ridge_Ext_3"
+  },
+  {
+    "location_name": "Kevin_Ridge_Proper",
+    "prompt_id": "Kevin_Ridge_Proper"
+  },
+  {
+    "location_name": "Kew",
+    "prompt_id": "Kew"
+  },
+  {
+    "location_name": "Kew_Ext_1",
+    "prompt_id": "Kew_Ext_1"
+  },
+  {
+    "location_name": "Khyber_Rock",
+    "prompt_id": "Khyber_Rock"
+  },
+  {
+    "location_name": "Kibler_Park",
+    "prompt_id": "Kibler_Park"
+  },
+  {
+    "location_name": "Killarney",
+    "prompt_id": "Killarney"
+  },
+  {
+    "location_name": "Kimbult_AH",
+    "prompt_id": "Kimbult_AH"
+  },
+  {
+    "location_name": "Klevehill_Park_Ext_2",
+    "prompt_id": "Klevehill_Park_Ext_2"
+  },
+  {
+    "location_name": "Klipfontein_View",
+    "prompt_id": "Klipfontein_View"
+  },
+  {
+    "location_name": "Klipriviersberg",
+    "prompt_id": "Klipriviersberg"
+  },
+  {
+    "location_name": "Klipriviersberg_Estate",
+    "prompt_id": "Klipriviersberg_Estate"
+  },
+  {
+    "location_name": "Klipriviersoog",
+    "prompt_id": "Klipriviersoog"
+  },
+  {
+    "location_name": "Klipriviersoog_Estate",
+    "prompt_id": "Klipriviersoog_Estate"
+  },
+  {
+    "location_name": "Klipsruit_West",
+    "prompt_id": "Klipsruit_West"
+  },
+  {
+    "location_name": "Kloofendal",
+    "prompt_id": "Kloofendal"
+  },
+  {
+    "location_name": "Kya_Sand",
+    "prompt_id": "Kya_Sand"
+  },
+  {
+    "location_name": "Kyalami_Estate",
+    "prompt_id": "Kyalami_Estate"
+  },
+  {
+    "location_name": "Kyalami_Hills",
+    "prompt_id": "Kyalami_Hills"
+  },
+  {
+    "location_name": "Kyalami_Park",
+    "prompt_id": "Kyalami_Park"
+  },
+  {
+    "location_name": "La_Rochelle",
+    "prompt_id": "La_Rochelle"
+  },
+  {
+    "location_name": "Lake_View_Estate",
+    "prompt_id": "Lake_View_Estate"
+  },
+  {
+    "location_name": "Langlaagte",
+    "prompt_id": "Langlaagte"
+  },
+  {
+    "location_name": "Langlaagte_North",
+    "prompt_id": "Langlaagte_North"
+  },
+  {
+    "location_name": "Laser_Park",
+    "prompt_id": "Laser_Park"
+  },
+  {
+    "location_name": "Lawley",
+    "prompt_id": "Lawley"
+  },
+  {
+    "location_name": "Lea_Glen",
+    "prompt_id": "Lea_Glen"
+  },
+  {
+    "location_name": "Lenaron_AH",
+    "prompt_id": "Lenaron_AH"
+  },
+  {
+    "location_name": "Lenasia",
+    "prompt_id": "Lenasia"
+  },
+  {
+    "location_name": "Lenasia_South",
+    "prompt_id": "Lenasia_South"
+  },
+  {
+    "location_name": "Leratong",
+    "prompt_id": "Leratong"
+  },
+  {
+    "location_name": "Leratong_Village",
+    "prompt_id": "Leratong_Village"
+  },
+  {
+    "location_name": "Liefde_en_Vrede",
+    "prompt_id": "Liefde_en_Vrede"
+  },
+  {
+    "location_name": "Lindberg_Park",
+    "prompt_id": "Lindberg_Park"
+  },
+  {
+    "location_name": "Linden",
+    "prompt_id": "Linden"
+  },
+  {
+    "location_name": "Linden_Ext",
+    "prompt_id": "Linden_Ext"
+  },
+  {
+    "location_name": "Linden_Ext_3",
+    "prompt_id": "Linden_Ext_3"
+  },
+  {
+    "location_name": "Lindhaven",
+    "prompt_id": "Lindhaven"
+  },
+  {
+    "location_name": "Linksfield",
+    "prompt_id": "Linksfield"
+  },
+  {
+    "location_name": "Linksfield_North",
+    "prompt_id": "Linksfield_North"
+  },
+  {
+    "location_name": "Linksfield_Ridge",
+    "prompt_id": "Linksfield_Ridge"
+  },
+  {
+    "location_name": "Linmeyer",
+    "prompt_id": "Linmeyer"
+  },
+  {
+    "location_name": "Little_Falls",
+    "prompt_id": "Little_Falls"
+  },
+  {
+    "location_name": "Lombardy_East",
+    "prompt_id": "Lombardy_East"
+  },
+  {
+    "location_name": "Lombardy_West",
+    "prompt_id": "Lombardy_West"
+  },
+  {
+    "location_name": "Lonehill",
+    "prompt_id": "Lonehill"
+  },
+  {
+    "location_name": "Longdale",
+    "prompt_id": "Longdale"
+  },
+  {
+    "location_name": "Longmeadow_Business_Estate",
+    "prompt_id": "Longmeadow_Business_Estate"
+  },
+  {
+    "location_name": "Lorentzville",
+    "prompt_id": "Lorentzville"
+  },
+  {
+    "location_name": "Lougherin_AH",
+    "prompt_id": "Lougherin_AH"
+  },
+  {
+    "location_name": "Lufhereng",
+    "prompt_id": "Lufhereng"
+  },
+  {
+    "location_name": "Lyme_Park",
+    "prompt_id": "Lyme_Park"
+  },
+  {
+    "location_name": "Lyndhurst",
+    "prompt_id": "Lyndhurst"
+  },
+  {
+    "location_name": "Magaliessig",
+    "prompt_id": "Magaliessig"
+  },
+  {
+    "location_name": "Malanshof",
+    "prompt_id": "Malanshof"
+  },
+  {
+    "location_name": "Malvern",
+    "prompt_id": "Malvern"
+  },
+  {
+    "location_name": "Manufacta",
+    "prompt_id": "Manufacta"
+  },
+  {
+    "location_name": "Maraisberg",
+    "prompt_id": "Maraisberg"
+  },
+  {
+    "location_name": "Maroeladal",
+    "prompt_id": "Maroeladal"
+  },
+  {
+    "location_name": "Marshalls",
+    "prompt_id": "Marshalls"
+  },
+  {
+    "location_name": "Marshalls_Town",
+    "prompt_id": "Marshalls_Town"
+  },
+  {
+    "location_name": "Martindale",
+    "prompt_id": "Martindale"
+  },
+  {
+    "location_name": "Maryvale",
+    "prompt_id": "Maryvale"
+  },
+  {
+    "location_name": "Mayfair",
+    "prompt_id": "Mayfair"
+  },
+  {
+    "location_name": "Mayfair_Ext_1",
+    "prompt_id": "Mayfair_Ext_1"
+  },
+  {
+    "location_name": "Mayfair_West",
+    "prompt_id": "Mayfair_West"
+  },
+  {
+    "location_name": "Mayfield_Park",
+    "prompt_id": "Mayfield_Park"
+  },
+  {
+    "location_name": "Meadowhurst",
+    "prompt_id": "Meadowhurst"
+  },
+  {
+    "location_name": "Meadowhurst_AH",
+    "prompt_id": "Meadowhurst_AH"
+  },
+  {
+    "location_name": "Meadowlands",
+    "prompt_id": "Meadowlands"
+  },
+  {
+    "location_name": "Melrose",
+    "prompt_id": "Melrose"
+  },
+  {
+    "location_name": "Melrose_Estate",
+    "prompt_id": "Melrose_Estate"
+  },
+  {
+    "location_name": "Melrose_North",
+    "prompt_id": "Melrose_North"
+  },
+  {
+    "location_name": "Melville",
+    "prompt_id": "Melville"
+  },
+  {
+    "location_name": "Meredale",
+    "prompt_id": "Meredale"
+  },
+  {
+    "location_name": "Micor_Industrial",
+    "prompt_id": "Micor_Industrial"
+  },
+  {
+    "location_name": "Moletsane",
+    "prompt_id": "Moletsane"
+  },
+  {
+    "location_name": "Moroka",
+    "prompt_id": "Moroka"
+  },
+  {
+    "location_name": "Mountain_View",
+    "prompt_id": "Mountain_View"
+  },
+  {
+    "location_name": "Mulbarton",
+    "prompt_id": "Mulbarton"
+  },
+  {
+    "location_name": "Naledi",
+    "prompt_id": "Naledi"
+  },
+  {
+    "location_name": "Nancefield",
+    "prompt_id": "Nancefield"
+  },
+  {
+    "location_name": "Nancefield_Ext_1",
+    "prompt_id": "Nancefield_Ext_1"
+  },
+  {
+    "location_name": "Nasrec",
+    "prompt_id": "Nasrec"
+  },
+  {
+    "location_name": "Naturena",
+    "prompt_id": "Naturena"
+  },
+  {
+    "location_name": "Needwood_Ext_5",
+    "prompt_id": "Needwood_Ext_5"
+  },
+  {
+    "location_name": "New_Brighton",
+    "prompt_id": "New_Brighton"
+  },
+  {
+    "location_name": "New_Centre",
+    "prompt_id": "New_Centre"
+  },
+  {
+    "location_name": "New_Doornfontein",
+    "prompt_id": "New_Doornfontein"
+  },
+  {
+    "location_name": "Newclare",
+    "prompt_id": "Newclare"
+  },
+  {
+    "location_name": "Newlands",
+    "prompt_id": "Newlands"
+  },
+  {
+    "location_name": "Newtown",
+    "prompt_id": "Newtown"
+  },
+  {
+    "location_name": "Noordekrans",
+    "prompt_id": "Noordekrans"
+  },
+  {
+    "location_name": "Noordgesig",
+    "prompt_id": "Noordgesig"
+  },
+  {
+    "location_name": "Noordhang",
+    "prompt_id": "Noordhang"
+  },
+  {
+    "location_name": "Noordwyk",
+    "prompt_id": "Noordwyk"
+  },
+  {
+    "location_name": "Norscot",
+    "prompt_id": "Norscot"
+  },
+  {
+    "location_name": "North_Doornfontein",
+    "prompt_id": "North_Doornfontein"
+  },
+  {
+    "location_name": "North_Riding_AH",
+    "prompt_id": "North_Riding_AH"
+  },
+  {
+    "location_name": "North_Riding_Estate_Ext_1",
+    "prompt_id": "North_Riding_Estate_Ext_1"
+  },
+  {
+    "location_name": "North_Riding_Estate_Proper",
+    "prompt_id": "North_Riding_Estate_Proper"
+  },
+  {
+    "location_name": "Northcliff",
+    "prompt_id": "Northcliff"
+  },
+  {
+    "location_name": "Northgate",
+    "prompt_id": "Northgate"
+  },
+  {
+    "location_name": "Northwold_Ext_1",
+    "prompt_id": "Northwold_Ext_1"
+  },
+  {
+    "location_name": "Norwood",
+    "prompt_id": "Norwood"
+  },
+  {
+    "location_name": "Oakdene",
+    "prompt_id": "Oakdene"
+  },
+  {
+    "location_name": "Oaklands",
+    "prompt_id": "Oaklands"
+  },
+  {
+    "location_name": "Observatory",
+    "prompt_id": "Observatory"
+  },
+  {
+    "location_name": "Observatory_Ext",
+    "prompt_id": "Observatory_Ext"
+  },
+  {
+    "location_name": "Oerder_Park",
+    "prompt_id": "Oerder_Park"
+  },
+  {
+    "location_name": "Olivedale",
+    "prompt_id": "Olivedale"
+  },
+  {
+    "location_name": "Ontdekkers_Park",
+    "prompt_id": "Ontdekkers_Park"
+  },
+  {
+    "location_name": "Oospoort",
+    "prompt_id": "Oospoort"
+  },
+  {
+    "location_name": "Ophirton",
+    "prompt_id": "Ophirton"
+  },
+  {
+    "location_name": "Orange_Farm",
+    "prompt_id": "Orange_Farm"
+  },
+  {
+    "location_name": "Orange_Grove",
+    "prompt_id": "Orange_Grove"
+  },
+  {
+    "location_name": "Orchards",
+    "prompt_id": "Orchards"
+  },
+  {
+    "location_name": "Orlando_East",
+    "prompt_id": "Orlando_East"
+  },
+  {
+    "location_name": "Orlando_West",
+    "prompt_id": "Orlando_West"
+  },
+  {
+    "location_name": "Ormonde",
+    "prompt_id": "Ormonde"
+  },
+  {
+    "location_name": "Ormonde_View",
+    "prompt_id": "Ormonde_View"
+  },
+  {
+    "location_name": "Osummit",
+    "prompt_id": "Osummit"
+  },
+  {
+    "location_name": "Outagein",
+    "prompt_id": "Outagein"
+  },
+  {
+    "location_name": "Paarderand_Ext_1",
+    "prompt_id": "Paarderand_Ext_1"
+  },
+  {
+    "location_name": "Paarlshoof",
+    "prompt_id": "Paarlshoof"
+  },
+  {
+    "location_name": "Pageview",
+    "prompt_id": "Pageview"
+  },
+  {
+    "location_name": "Panorama_AH",
+    "prompt_id": "Panorama_AH"
+  },
+  {
+    "location_name": "Park_Central",
+    "prompt_id": "Park_Central"
+  },
+  {
+    "location_name": "Parkhurst",
+    "prompt_id": "Parkhurst"
+  },
+  {
+    "location_name": "Parkmore_Ext_1",
+    "prompt_id": "Parkmore_Ext_1"
+  },
+  {
+    "location_name": "Parktown",
+    "prompt_id": "Parktown"
+  },
+  {
+    "location_name": "Parktown_Ext_",
+    "prompt_id": "Parktown_Ext_"
+  },
+  {
+    "location_name": "Parktown_North",
+    "prompt_id": "Parktown_North"
+  },
+  {
+    "location_name": "Parkview",
+    "prompt_id": "Parkview"
+  },
+  {
+    "location_name": "Parkwood",
+    "prompt_id": "Parkwood"
+  },
+  {
+    "location_name": "Patlynn_AH",
+    "prompt_id": "Patlynn_AH"
+  },
+  {
+    "location_name": "Paulshof",
+    "prompt_id": "Paulshof"
+  },
+  {
+    "location_name": "Pennyville",
+    "prompt_id": "Pennyville"
+  },
+  {
+    "location_name": "Percelia_Estate",
+    "prompt_id": "Percelia_Estate"
+  },
+  {
+    "location_name": "Petervale",
+    "prompt_id": "Petervale"
+  },
+  {
+    "location_name": "Phiri",
+    "prompt_id": "Phiri"
+  },
+  {
+    "location_name": "Pierneef_Park",
+    "prompt_id": "Pierneef_Park"
+  },
+  {
+    "location_name": "Pimville",
+    "prompt_id": "Pimville"
+  },
+  {
+    "location_name": "Pine_Park",
+    "prompt_id": "Pine_Park"
+  },
+  {
+    "location_name": "Poortview",
+    "prompt_id": "Poortview"
+  },
+  {
+    "location_name": "Power_Park",
+    "prompt_id": "Power_Park"
+  },
+  {
+    "location_name": "Praegville",
+    "prompt_id": "Praegville"
+  },
+  {
+    "location_name": "President_Park",
+    "prompt_id": "President_Park"
+  },
+  {
+    "location_name": "President_Ridge",
+    "prompt_id": "President_Ridge"
+  },
+  {
+    "location_name": "Princess",
+    "prompt_id": "Princess"
+  },
+  {
+    "location_name": "Princess_AH",
+    "prompt_id": "Princess_AH"
+  },
+  {
+    "location_name": "Prolecon",
+    "prompt_id": "Prolecon"
+  },
+  {
+    "location_name": "Protea_Glen",
+    "prompt_id": "Protea_Glen"
+  },
+  {
+    "location_name": "Protea_Industrial_Park",
+    "prompt_id": "Protea_Industrial_Park"
+  },
+  {
+    "location_name": "Putcoton",
+    "prompt_id": "Putcoton"
+  },
+  {
+    "location_name": "Quellerina",
+    "prompt_id": "Quellerina"
+  },
+  {
+    "location_name": "Rabie_Ridge",
+    "prompt_id": "Rabie_Ridge"
+  },
+  {
+    "location_name": "Racecourse",
+    "prompt_id": "Racecourse"
+  },
+  {
+    "location_name": "Radiokop_AH",
+    "prompt_id": "Radiokop_AH"
+  },
+  {
+    "location_name": "Raedene_Estate",
+    "prompt_id": "Raedene_Estate"
+  },
+  {
+    "location_name": "Rand_Leases",
+    "prompt_id": "Rand_Leases"
+  },
+  {
+    "location_name": "Rand_View",
+    "prompt_id": "Rand_View"
+  },
+  {
+    "location_name": "Randburg",
+    "prompt_id": "Randburg"
+  },
+  {
+    "location_name": "Randjespark",
+    "prompt_id": "Randjespark"
+  },
+  {
+    "location_name": "Randpark",
+    "prompt_id": "Randpark"
+  },
+  {
+    "location_name": "Randpark_Ridge",
+    "prompt_id": "Randpark_Ridge"
+  },
+  {
+    "location_name": "Raumarais_Park",
+    "prompt_id": "Raumarais_Park"
+  },
+  {
+    "location_name": "Reef_Haven",
+    "prompt_id": "Reef_Haven"
+  },
+  {
+    "location_name": "Regency",
+    "prompt_id": "Regency"
+  },
+  {
+    "location_name": "Regents_Park",
+    "prompt_id": "Regents_Park"
+  },
+  {
+    "location_name": "Regents_Park_Estate",
+    "prompt_id": "Regents_Park_Estate"
+  },
+  {
+    "location_name": "Rembrandt_Park",
+    "prompt_id": "Rembrandt_Park"
+  },
+  {
+    "location_name": "Rembrandt_Ridge",
+    "prompt_id": "Rembrandt_Ridge"
+  },
+  {
+    "location_name": "Reuven",
+    "prompt_id": "Reuven"
+  },
+  {
+    "location_name": "Reuven_Ext_1",
+    "prompt_id": "Reuven_Ext_1"
+  },
+  {
+    "location_name": "Rewlatch",
+    "prompt_id": "Rewlatch"
+  },
+  {
+    "location_name": "Reynolds_View",
+    "prompt_id": "Reynolds_View"
+  },
+  {
+    "location_name": "Richmond",
+    "prompt_id": "Richmond"
+  },
+  {
+    "location_name": "Ridgeway",
+    "prompt_id": "Ridgeway"
+  },
+  {
+    "location_name": "Risana",
+    "prompt_id": "Risana"
+  },
+  {
+    "location_name": "Risidale",
+    "prompt_id": "Risidale"
+  },
+  {
+    "location_name": "Rispark_AH",
+    "prompt_id": "Rispark_AH"
+  },
+  {
+    "location_name": "Rivasdale",
+    "prompt_id": "Rivasdale"
+  },
+  {
+    "location_name": "River_Club",
+    "prompt_id": "River_Club"
+  },
+  {
+    "location_name": "Riverbend_AH",
+    "prompt_id": "Riverbend_AH"
+  },
+  {
+    "location_name": "Riverlea",
+    "prompt_id": "Riverlea"
+  },
+  {
+    "location_name": "Riviera",
+    "prompt_id": "Riviera"
+  },
+  {
+    "location_name": "Rivonia",
+    "prompt_id": "Rivonia"
+  },
+  {
+    "location_name": "Rivonia_Ext_15",
+    "prompt_id": "Rivonia_Ext_15"
+  },
+  {
+    "location_name": "Robertsham",
+    "prompt_id": "Robertsham"
+  },
+  {
+    "location_name": "Robertville",
+    "prompt_id": "Robertville"
+  },
+  {
+    "location_name": "Robin_Acres",
+    "prompt_id": "Robin_Acres"
+  },
+  {
+    "location_name": "Robin_Hills",
+    "prompt_id": "Robin_Hills"
+  },
+  {
+    "location_name": "Robindale",
+    "prompt_id": "Robindale"
+  },
+  {
+    "location_name": "Roodekrans",
+    "prompt_id": "Roodekrans"
+  },
+  {
+    "location_name": "Roodepoort",
+    "prompt_id": "Roodepoort"
+  },
+  {
+    "location_name": "Roodepoort_North",
+    "prompt_id": "Roodepoort_North"
+  },
+  {
+    "location_name": "Roodepoort_West",
+    "prompt_id": "Roodepoort_West"
+  },
+  {
+    "location_name": "Roseacre",
+    "prompt_id": "Roseacre"
+  },
+  {
+    "location_name": "Rosebank",
+    "prompt_id": "Rosebank"
+  },
+  {
+    "location_name": "Rosettenville",
+    "prompt_id": "Rosettenville"
+  },
+  {
+    "location_name": "Rossmore",
+    "prompt_id": "Rossmore"
+  },
+  {
+    "location_name": "Rouxville",
+    "prompt_id": "Rouxville"
+  },
+  {
+    "location_name": "Ruimsig",
+    "prompt_id": "Ruimsig"
+  },
+  {
+    "location_name": "Ruimsig_AH",
+    "prompt_id": "Ruimsig_AH"
+  },
+  {
+    "location_name": "Ruiterhof",
+    "prompt_id": "Ruiterhof"
+  },
+  {
+    "location_name": "Sagewood",
+    "prompt_id": "Sagewood"
+  },
+  {
+    "location_name": "Salisbury_Claims",
+    "prompt_id": "Salisbury_Claims"
+  },
+  {
+    "location_name": "Sandhurst_Ext_1",
+    "prompt_id": "Sandhurst_Ext_1"
+  },
+  {
+    "location_name": "Sandhurst_Ext_4",
+    "prompt_id": "Sandhurst_Ext_4"
+  },
+  {
+    "location_name": "Sandringham",
+    "prompt_id": "Sandringham"
+  },
+  {
+    "location_name": "Sandton",
+    "prompt_id": "Sandton"
+  },
+  {
+    "location_name": "Savoy_Estate",
+    "prompt_id": "Savoy_Estate"
+  },
+  {
+    "location_name": "Saxonwold",
+    "prompt_id": "Saxonwold"
+  },
+  {
+    "location_name": "Selby",
+    "prompt_id": "Selby"
+  },
+  {
+    "location_name": "Selby_Ext_15",
+    "prompt_id": "Selby_Ext_15"
+  },
+  {
+    "location_name": "Selby_Ext_19",
+    "prompt_id": "Selby_Ext_19"
+  },
+  {
+    "location_name": "Selby_Ext_22",
+    "prompt_id": "Selby_Ext_22"
+  },
+  {
+    "location_name": "Selby_Ext_24",
+    "prompt_id": "Selby_Ext_24"
+  },
+  {
+    "location_name": "Selby_South_Ext_1",
+    "prompt_id": "Selby_South_Ext_1"
+  },
+  {
+    "location_name": "Selwyn",
+    "prompt_id": "Selwyn"
+  },
+  {
+    "location_name": "Sharonlea",
+    "prompt_id": "Sharonlea"
+  },
+  {
+    "location_name": "Silence",
+    "prompt_id": "Silence"
+  },
+  {
+    "location_name": "Silvamonte",
+    "prompt_id": "Silvamonte"
+  },
+  {
+    "location_name": "Solridge",
+    "prompt_id": "Solridge"
+  },
+  {
+    "location_name": "Sonneglans",
+    "prompt_id": "Sonneglans"
+  },
+  {
+    "location_name": "South_Fork",
+    "prompt_id": "South_Fork"
+  },
+  {
+    "location_name": "South_Hills",
+    "prompt_id": "South_Hills"
+  },
+  {
+    "location_name": "South_Kensington",
+    "prompt_id": "South_Kensington"
+  },
+  {
+    "location_name": "Southdale",
+    "prompt_id": "Southdale"
+  },
+  {
+    "location_name": "Southgate",
+    "prompt_id": "Southgate"
+  },
+  {
+    "location_name": "Soweto",
+    "prompt_id": "Soweto"
+  },
+  {
+    "location_name": "Spes_Bona",
+    "prompt_id": "Spes_Bona"
+  },
+  {
+    "location_name": "Springfield",
+    "prompt_id": "Springfield"
+  },
+  {
+    "location_name": "Stafford",
+    "prompt_id": "Stafford"
+  },
+  {
+    "location_name": "Steeledale",
+    "prompt_id": "Steeledale"
+  },
+  {
+    "location_name": "Stormill",
+    "prompt_id": "Stormill"
+  },
+  {
+    "location_name": "Strathavon",
+    "prompt_id": "Strathavon"
+  },
+  {
+    "location_name": "Strubens_Ridge_AH",
+    "prompt_id": "Strubens_Ridge_AH"
+  },
+  {
+    "location_name": "Strubens_Valley",
+    "prompt_id": "Strubens_Valley"
+  },
+  {
+    "location_name": "Strydom_Park",
+    "prompt_id": "Strydom_Park"
+  },
+  {
+    "location_name": "Suideroord",
+    "prompt_id": "Suideroord"
+  },
+  {
+    "location_name": "Sundowner",
+    "prompt_id": "Sundowner"
+  },
+  {
+    "location_name": "Sunningdale",
+    "prompt_id": "Sunningdale"
+  },
+  {
+    "location_name": "Sunningdale_Ridge",
+    "prompt_id": "Sunningdale_Ridge"
+  },
+  {
+    "location_name": "Sunninghill",
+    "prompt_id": "Sunninghill"
+  },
+  {
+    "location_name": "Sunnyside",
+    "prompt_id": "Sunnyside"
+  },
+  {
+    "location_name": "Sydenham",
+    "prompt_id": "Sydenham"
+  },
+  {
+    "location_name": "Talboton",
+    "prompt_id": "Talboton"
+  },
+  {
+    "location_name": "Tech",
+    "prompt_id": "Tech"
+  },
+  {
+    "location_name": "Technikon",
+    "prompt_id": "Technikon"
+  },
+  {
+    "location_name": "The_Gables",
+    "prompt_id": "The_Gables"
+  },
+  {
+    "location_name": "The_Gardens",
+    "prompt_id": "The_Gardens"
+  },
+  {
+    "location_name": "The_Hill",
+    "prompt_id": "The_Hill"
+  },
+  {
+    "location_name": "Theta",
+    "prompt_id": "Theta"
+  },
+  {
+    "location_name": "Tladi",
+    "prompt_id": "Tladi"
+  },
+  {
+    "location_name": "Towerby",
+    "prompt_id": "Towerby"
+  },
+  {
+    "location_name": "Townsview",
+    "prompt_id": "Townsview"
+  },
+  {
+    "location_name": "Tres_Jolie",
+    "prompt_id": "Tres_Jolie"
+  },
+  {
+    "location_name": "Tres_Jolie_AH",
+    "prompt_id": "Tres_Jolie_AH"
+  },
+  {
+    "location_name": "Trevallyn_AH",
+    "prompt_id": "Trevallyn_AH"
+  },
+  {
+    "location_name": "Triomf",
+    "prompt_id": "Triomf"
+  },
+  {
+    "location_name": "Trojan",
+    "prompt_id": "Trojan"
+  },
+  {
+    "location_name": "Troyeville",
+    "prompt_id": "Troyeville"
+  },
+  {
+    "location_name": "Tshepisong",
+    "prompt_id": "Tshepisong"
+  },
+  {
+    "location_name": "Tsutsumane",
+    "prompt_id": "Tsutsumane"
+  },
+  {
+    "location_name": "Tulisa_Park",
+    "prompt_id": "Tulisa_Park"
+  },
+  {
+    "location_name": "Turf_Club",
+    "prompt_id": "Turf_Club"
+  },
+  {
+    "location_name": "Turfontein",
+    "prompt_id": "Turfontein"
+  },
+  {
+    "location_name": "Uitsaaisentrum",
+    "prompt_id": "Uitsaaisentrum"
+  },
+  {
+    "location_name": "Unaville_AH",
+    "prompt_id": "Unaville_AH"
+  },
+  {
+    "location_name": "Unigray",
+    "prompt_id": "Unigray"
+  },
+  {
+    "location_name": "Valeriedene",
+    "prompt_id": "Valeriedene"
+  },
+  {
+    "location_name": "Vandia_Grove",
+    "prompt_id": "Vandia_Grove"
+  },
+  {
+    "location_name": "Victoria",
+    "prompt_id": "Victoria"
+  },
+  {
+    "location_name": "Victory_Park",
+    "prompt_id": "Victory_Park"
+  },
+  {
+    "location_name": "Victory_Park_Estate_AH",
+    "prompt_id": "Victory_Park_Estate_AH"
+  },
+  {
+    "location_name": "Viewcrest",
+    "prompt_id": "Viewcrest"
+  },
+  {
+    "location_name": "Village_Dee",
+    "prompt_id": "Village_Dee"
+  },
+  {
+    "location_name": "Village_Main",
+    "prompt_id": "Village_Main"
+  },
+  {
+    "location_name": "Vlakfontein",
+    "prompt_id": "Vlakfontein"
+  },
+  {
+    "location_name": "Vrededorp",
+    "prompt_id": "Vrededorp"
+  },
+  {
+    "location_name": "Vredepark",
+    "prompt_id": "Vredepark"
+  },
+  {
+    "location_name": "Waterval_Estate",
+    "prompt_id": "Waterval_Estate"
+  },
+  {
+    "location_name": "Waverly",
+    "prompt_id": "Waverly"
+  },
+  {
+    "location_name": "Weltevreden_Park",
+    "prompt_id": "Weltevreden_Park"
+  },
+  {
+    "location_name": "Wemmer",
+    "prompt_id": "Wemmer"
+  },
+  {
+    "location_name": "Wendywood",
+    "prompt_id": "Wendywood"
+  },
+  {
+    "location_name": "West_Cliff",
+    "prompt_id": "West_Cliff"
+  },
+  {
+    "location_name": "West_Cliff_Ext_",
+    "prompt_id": "West_Cliff_Ext_"
+  },
+  {
+    "location_name": "West_Turfontein",
+    "prompt_id": "West_Turfontein"
+  },
+  {
+    "location_name": "Westbury",
+    "prompt_id": "Westbury"
+  },
+  {
+    "location_name": "Westdene",
+    "prompt_id": "Westdene"
+  },
+  {
+    "location_name": "Westfield_Proper",
+    "prompt_id": "Westfield_Proper"
+  },
+  {
+    "location_name": "Westgate",
+    "prompt_id": "Westgate"
+  },
+  {
+    "location_name": "Westgate_Park",
+    "prompt_id": "Westgate_Park"
+  },
+  {
+    "location_name": "Whiteridge",
+    "prompt_id": "Whiteridge"
+  },
+  {
+    "location_name": "Whitney_Gardens",
+    "prompt_id": "Whitney_Gardens"
+  },
+  {
+    "location_name": "Wibsey_Dip",
+    "prompt_id": "Wibsey_Dip"
+  },
+  {
+    "location_name": "Wierda_Valley",
+    "prompt_id": "Wierda_Valley"
+  },
+  {
+    "location_name": "Wilfordon",
+    "prompt_id": "Wilfordon"
+  },
+  {
+    "location_name": "Wilgeheuwel",
+    "prompt_id": "Wilgeheuwel"
+  },
+  {
+    "location_name": "Willaway",
+    "prompt_id": "Willaway"
+  },
+  {
+    "location_name": "Willowbrook",
+    "prompt_id": "Willowbrook"
+  },
+  {
+    "location_name": "Willowild",
+    "prompt_id": "Willowild"
+  },
+  {
+    "location_name": "Wilropark",
+    "prompt_id": "Wilropark"
+  },
+  {
+    "location_name": "Winchester_Hills",
+    "prompt_id": "Winchester_Hills"
+  },
+  {
+    "location_name": "Windsor",
+    "prompt_id": "Windsor"
+  },
+  {
+    "location_name": "Windsor_East",
+    "prompt_id": "Windsor_East"
+  },
+  {
+    "location_name": "Windsor_Glen",
+    "prompt_id": "Windsor_Glen"
+  },
+  {
+    "location_name": "Windsor_West",
+    "prompt_id": "Windsor_West"
+  },
+  {
+    "location_name": "Winston_ridge",
+    "prompt_id": "Winston_ridge"
+  },
+  {
+    "location_name": "Witkoppen",
+    "prompt_id": "Witkoppen"
+  },
+  {
+    "location_name": "Witpoortjie",
+    "prompt_id": "Witpoortjie"
+  },
+  {
+    "location_name": "Wolhuter",
+    "prompt_id": "Wolhuter"
+  },
+  {
+    "location_name": "Woodmead",
+    "prompt_id": "Woodmead"
+  },
+  {
+    "location_name": "Wynberg",
+    "prompt_id": "Wynberg"
+  },
+  {
+    "location_name": "Wynberg_Ext_5",
+    "prompt_id": "Wynberg_Ext_5"
+  },
+  {
+    "location_name": "Yeoville",
+    "prompt_id": "Yeoville"
+  },
+  {
+    "location_name": "Zakarriya_Park",
+    "prompt_id": "Zakarriya_Park"
+  },
+  {
+    "location_name": "Zakarriya_Park_Ext",
+    "prompt_id": "Zakarriya_Park_Ext"
+  },
+  {
+    "location_name": "Zola",
+    "prompt_id": "Zola"
+  },
+  {
+    "location_name": "Zonnehoewe_AH",
+    "prompt_id": "Zonnehoewe_AH"
+  }
+]

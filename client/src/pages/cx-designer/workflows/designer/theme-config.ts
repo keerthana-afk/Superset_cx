@@ -1,0 +1,31 @@
+export const lightTheme = {
+  bgColor: "#ffffff",
+  textColor: "#000000",
+  subTextColor: "#666666",
+  headerBg: "#f8f9fa",
+  footerBg: "#ffffff",
+  borderColor: "#e5e7eb",
+  toggleBg: "#f3f4f6",
+  toggleHover: "#e5e7eb",
+  primaryBtnBg: "#1e88e5",
+  secondaryBtnBorder: "#d1d5db",
+  secondaryBtnHover: "#f9fafb",
+  showPresets: true,
+  selectedPresetColor: "#3b82f6",
+};
+
+export const darkTheme = {
+  bgColor: "#1f2937",
+  textColor: "#ffffff",
+  subTextColor: "#9ca3af",
+  headerBg: "#111827",
+  footerBg: "#1f2937",
+  borderColor: "#374151",
+  toggleBg: "#374151",
+  toggleHover: "#4b5563",
+  primaryBtnBg: "#1e88e5",
+  secondaryBtnBorder: "#4b5563",
+  secondaryBtnHover: "#374151",
+  showPresets: true,
+  selectedPresetColor: "#3b82f6",
+};

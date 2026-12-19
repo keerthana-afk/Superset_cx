@@ -1,0 +1,59 @@
+.daterangepicker {
+  font-family: "Poppins", "sans-serif" !important;
+  .ranges {
+    li.active {
+      background-color: #0e5c44 !important;
+      color: #ffffff !important;
+    }
+  }
+  td {
+    &.active {
+      background-color: #0e5c44 !important;
+      color: #ffffff !important;
+      &:hover {
+        background-color: #0a4736 !important;
+      }
+    }
+    &.in-range {
+      background-color: rgba(14, 92, 68, 0.12) !important;
+      color: #0e5c44 !important;
+    }
+    &.active.in-range {
+      background-color: #0e5c44 !important;
+      color: #ffffff !important;
+    }
+  }
+  .drp-buttons .btn-primary,
+  .applyBtn {
+    background-color: #0e5c44 !important;
+    border-color: #0e5c44 !important;
+    color: #ffffff !important;
+
+    &:hover,
+    &:focus {
+      background-color: #0a4736 !important;
+      border-color: #0a4736 !important;
+    }
+  }
+}
+.daterange-wraper {
+  .date-range {
+    padding-left: 30px;
+    font-size: $font-size-14;
+    color: $gray-700;
+    border: 0;
+    min-height: auto;
+    height: 36px;
+    border: 0;
+    box-shadow: 0px 4.4px 20px -1px #1310220d;
+    &:focus {
+      border-left: 0;
+    }
+  }
+  .cal-icon-date {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

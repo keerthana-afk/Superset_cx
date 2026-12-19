@@ -1,0 +1,68 @@
+.toolbar-menu-item {
+  display: flex;
+  justify-content: space-between;
+  width: 220px;
+  cursor: pointer;
+}
+
+.toolbar-menu-item-left {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-menu-item-shortcut {
+  color: #999;
+  font-size: 12px;
+}
+
+.toolbar-menu-icon {
+  margin-right: 12px;
+}
+
+.toolbar-version-label {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar-version-meta {
+  color: #999;
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.top-toolbar-wrapper {
+  z-index: 100;
+}
+
+.toolbar-btn {
+  background-color: #151414ff;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 8px;
+  font-weight: 500;
+  height: 40px;
+  box-shadow: none;
+  padding: 0 20px;
+  transition: all 0.3s ease;
+}
+
+.toolbar-btn-back {
+  margin-right: 5px;
+}
+
+.toolbar-btn:hover,
+.toolbar-btn:focus,
+.toolbar-btn:active {
+  background-color: #151414ff !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+
+.toolbar-btn:active {
+  box-shadow: none !important;
+}
+
+.toolbar-btn-icon {
+  color: #fff;
+  transition: color 0.3s ease;
+}

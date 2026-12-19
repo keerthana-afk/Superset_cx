@@ -1,0 +1,60 @@
+/****** Utils ******/
+@import "utils/variables";
+@import "utils/mixins";
+
+/******* Base *******/
+@import "base/base";
+@import "base/background";
+
+/******* Components ******/
+@import "components/avatar";
+@import "components/boostrap";
+@import "components/button";
+@import "components/badge";
+@import "components/border";
+@import "components/calendar";
+@import "components/chart";
+@import "components/call";
+
+@import "components/dropdown";
+@import "components/file-upload";
+@import "components/icons";
+@import "components/progress";
+@import "components/pagination";
+@import "components/font";
+@import "components/typography";
+@import "components/alerts";
+@import "components/popovers";
+@import "components/forms";
+@import "components/notes";
+@import "components/tables";
+@import "components/accordion";
+@import "components/breadcrumb";
+@import "components/cards";
+@import "components/tooltips";
+@import "components/navs-tabs";
+@import "components/ribbon";
+@import "components/popup";
+@import "components/grid";
+@import "components/timeline";
+@import "components/sweetalert";
+
+/****** Layout ******/
+@import "layout/common";
+@import "layout/content";
+@import "layout/header";
+@import "layout/sidebar";
+@import "layout/theme";
+@import "layout/theme-settings";
+@import "layout/notification";
+
+/******* Vendors ******/
+@import "vendors/select2";
+@import "vendors/datatables";
+@import "vendors/rangepicker-plugin";
+
+/******* Pages ******/
+@import "pages/dashboard";
+@import "pages/settings";
+@import "pages/login";
+
