@@ -9,7 +9,7 @@ import { BI_REPORT_FOLDERS } from "../../core/data/queries/bi-studio";
 import { getFolderColorHex, truncateDescription } from "../dashboard-reports/folder-form";
 import "../dashboard-reports/reports.css";
 
-type Dash = { id: number; title: string; changedOn?: string };
+type Dash = { id: number; title: string; published: boolean; changedOn?: string };
 type Folder = {
   id: number | "other";
   name: string;
@@ -21,13 +21,14 @@ type Folder = {
 export default function ReportFoldersView() {
   const [params] = useSearchParams();
   const [search, setSearch] = useState("");
+  const [list, setList] = useState(false);
   const { data, loading, error } = useQuery(BI_REPORT_FOLDERS, { fetchPolicy: "network-only" });
   const result = data?.biReportFolders;
 
   const folders: Folder[] = result?.folders || [];
   const other: Dash[] = result?.other || [];
   const groups: Folder[] = other.length
-    ? [...folders, { id: "other", name: folders.length ? "Other reports" : "Reports", dashboards: other }]
+    ? [...folders, { id: "other", name: "Individual Reports", dashboards: other }]
     : folders;
 
   const activeFolder = groups.find((folder) => String(folder.id) === params.get("folder"));
@@ -36,11 +37,11 @@ export default function ReportFoldersView() {
     folder.name.toLowerCase().includes(query)
       ? folder.dashboards
       : folder.dashboards.filter((report) => report.title.toLowerCase().includes(query));
-  const visibleFolders = groups.filter((folder) => matchingReports(folder).length > 0);
+  const visibleFolders = groups.filter(folder => folder.name.toLowerCase().includes(query) || matchingReports(folder).length > 0);
   const activeReports = activeFolder ? matchingReports(activeFolder) : [];
   const emptyMessage = query
     ? "No reports match your search"
-    : "No reports have been assigned to your role yet";
+    : activeFolder ? "No reports are available in this folder yet" : "No reports have been assigned yet";
 
   return (
     <StudioShell
@@ -50,13 +51,18 @@ export default function ReportFoldersView() {
         : ["Analytics", "Historical Report"]}
       hideTabs
       actions={
+        <div className="d-flex gap-2">
         <Input.Search
           allowClear
           placeholder="Search folders and reports"
           onSearch={setSearch}
-          onChange={(event) => !event.target.value && setSearch("")}
+          onChange={(event) => setSearch(event.target.value)}
           style={{ width: 260 }}
         />
+        {activeFolder && <button className="btn btn-light" aria-label={list ? "Grid view" : "List view"} onClick={() => setList(!list)}>
+          <i className={list ? "ti ti-layout-grid" : "ti ti-list"} />
+        </button>}
+        </div>
       }
     >
       {result?.canManage && !activeFolder && (
@@ -66,9 +72,8 @@ export default function ReportFoldersView() {
           showIcon
           message={
             <span>
-              You see every report. Folders and which roles see them are set in{" "}
-              <Link to={`${all_routes.assignDashboards}?tab=folders`}>Report Settings</Link>. After building a new dashboard in BI Studio, use
-              Sync Catalog there to add it to a folder.
+              Managers can preview drafts. Publish dashboards in BI Studio and assign access in{" "}
+              <Link to={`${all_routes.assignDashboards}?tab=folders`}>Report Settings</Link>.
             </span>
           }
         />
@@ -79,13 +84,13 @@ export default function ReportFoldersView() {
         ) : activeFolder ? (
           <div className="reports-unified-card p-3">
             <Link to={all_routes.biViewer} className="inline-flex items-center gap-2 mb-3">
-              <ArrowLeftOutlined /> All folders
+              <ArrowLeftOutlined /> Back to Folders
             </Link>
             {activeFolder.description && <p>{activeFolder.description}</p>}
             {activeReports.length === 0 ? (
               <Empty description={emptyMessage} />
             ) : (
-              <ul className="list-none p-0 m-0">
+              <ul className={list ? "list-none p-0 m-0" : "reports-cards-grid list-none p-0 m-0"}>
                 {activeReports.map((report) => (
                   <li key={report.id}>
                     <Link
@@ -93,14 +98,17 @@ export default function ReportFoldersView() {
                         pathname: all_routes.biViewerDashboard.replace(":id", String(report.id)),
                         search: `?folder=${activeFolder.id}`,
                       }}
-                      className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-50"
+                      className={list ? "flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-50" : "report-grid-card h-100"}
                     >
-                      <i aria-hidden="true" className="ti ti-file-analytics text-theme-primary" />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-medium truncate">{report.title}</div>
-                        {report.changedOn && <div className="text-xs text-gray-500">Updated {report.changedOn}</div>}
+                      <div className="report-card-top">
+                        <i aria-hidden="true" className="ti ti-file-analytics report-card-icon-box historical" />
+                        <Tag color={report.published ? "green" : "orange"}>{report.published ? "ACTIVE" : "DRAFT"}</Tag>
                       </div>
-                      <i aria-hidden="true" className="ti ti-chevron-right text-gray-400" />
+                      <div className="report-card-body min-w-0 flex-1">
+                        <div className="report-card-title" title={report.title}>{report.title}</div>
+                        <div className="report-card-meta">Dashboard ID: {report.id}<br />Type: Historical Report</div>
+                      </div>
+                      <span className={list ? "text-theme-primary" : "report-card-action-btn"}>View Dashboard</span>
                     </Link>
                   </li>
                 ))}

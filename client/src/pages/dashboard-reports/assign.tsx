@@ -59,6 +59,8 @@ import Breadcrumbs from "../../common/breadcrumb";
 import Footer from "../../common/footer";
 import { setMiniSidebar } from "../../core/data/redux/sidebarSlice";
 import { GET_ROLES } from "../../core/data/queries/roles";
+import UserReports from "./user-reports";
+import RowSecurity from "../bi-studio/row-security";
 import {
   ASSIGN_DASHBOARDS_TO_ROLE,
   GET_ALL_DASHBOARDS,
@@ -199,7 +201,8 @@ const AssignDashboards = () => {
   const [folderSearchText, setFolderSearchText] = useState("");
   const [folderFilterType, setFolderFilterType] = useState("all");
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeMainTab = searchParams.get("tab") || "roles";
+  const requestedTab = searchParams.get("tab");
+  const activeMainTab = requestedTab && ["rls", "folders", "individual"].includes(requestedTab) ? requestedTab : "roles";
   const setActiveMainTab = (key: string) => {
     const newParams = new URLSearchParams(searchParams);
     newParams.set("tab", key);
@@ -1690,7 +1693,7 @@ const AssignDashboards = () => {
                                 />
                               ) : (
                                 <div className="d-flex flex-column gap-4">
-                                  <div className="alert alert-info mb-0">These filters apply to individual dashboard assignments. Viewers must match every filter and one listed value per filter. For dataset rules by role or user, open BI Studio → Row-Level Security. Dataset rules also apply to folder access.</div>
+                                  <div className="alert alert-info mb-0">Viewers must match every filter and one listed value per filter. Use Row-level security for dataset rules by role or user, including folder access.</div>
                                   <div className="d-flex align-items-center gap-2">
                                     <Input
                                       prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
@@ -2042,6 +2045,8 @@ if (dbRecord) loadSupersetFilters(dId, dbRecord.slug || dbRecord.external_id);
                   resetSelectionTrigger={resetFolderSelectionTrigger}
                 />
               </Tabs.TabPane>
+              <Tabs.TabPane tab="User assignments" key="individual"><UserReports /></Tabs.TabPane>
+              <Tabs.TabPane tab="Row-level security" key="rls"><RowSecurity embedded /></Tabs.TabPane>
             </Tabs>
 
             <Modal

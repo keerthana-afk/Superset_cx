@@ -28,7 +28,7 @@ import {
   getDashboardPolicy,
   saveDashboardPolicy,
 } from "./dashboard-permissions";
-import { assignedDashboardIds, dashboardRules, historicalFolders } from "./report-access";
+import { assignedDashboardIds, dashboardRules, historicalFolders, userDashboardIds } from "./report-access";
 import { requiredFilters, reportRules } from "../report-rls";
 
 async function securityFilters(datasetId: number, rules: ReturnType<typeof reportRules>) {
@@ -472,10 +472,20 @@ export const charts = {
     return executeSpec(normalizeSpec(rawSpec), [], true, actor);
   },
 
-  async data(id: number, rawFilters: any, includeSql: boolean, actor: DashboardActor, rules: ReturnType<typeof reportRules> = []) {
+  async data(id: number, rawFilters: any, includeSql: boolean, actor: DashboardActor, rules: ReturnType<typeof reportRules> = [], ranges: {column: string; range: string}[] = []) {
     const chart = await charts.get(id);
     if (!chart.spec) throw bad(`BI Studio cannot render this imported chart: ${chart.unsupportedReason || chart.vizType || "unsupported configuration"}`);
     const spec = normalizeSpec(chart.spec);
+    for (const { column, range } of ranges) {
+      const dates = await temporalColumnNames(spec.datasetId);
+      const name = column || spec.time?.column || (dates.size === 1 ? [...dates][0] : undefined);
+      if (!name || !dates.has(name)) continue;
+      if (spec.time) spec.time.range = null;
+      if (range) {
+        const [start, end] = range.split(" : ");
+        rawFilters = [...rawFilters, { column: name, op: ">=", value: start }, { column: name, op: "<", value: end }];
+      }
+    }
     const extra = await applicableFilters(spec, normalizeFilters(rawFilters));
     const mandatory = await securityFilters(spec.datasetId, rules);
     return executeSpec(spec, [...extra, ...mandatory], includeSql, actor);
@@ -485,7 +495,9 @@ export const charts = {
 // ═════════════════════════════════════════════════════════════════════════
 // Dashboards
 // ═════════════════════════════════════════════════════════════════════════
-type DashFilter = { id: string; label: string; column: string; datasetId: number; multi?: boolean };
+type DashFilter = { id: string; label: string; column: string; datasetId: number; multi?: boolean;
+  range?: boolean; preset?: string; scope?: number[]; description?: string; required?: boolean;
+  sort?: string; search?: string; initial?: string };
 
 function normalizeTabs(input: any): DashboardTab[] {
   const tabs = new Map<string, DashboardTab>();
@@ -546,13 +558,22 @@ function normalizeCss(input: any): string {
 
 function normalizeDashFilters(input: any): DashFilter[] {
   return (Array.isArray(input) ? input : [])
-    .filter((f: any) => f?.column && Number(f?.datasetId) > 0)
+    .filter((f: any) => (f?.column && Number(f?.datasetId) > 0) ||
+      (f?.range === true && f.datasetId === 0 && f.column === ""))
     .map((f: any, idx: number) => ({
       id: String(f.id || `f${idx}`),
       label: String(f.label || f.column),
       column: String(f.column),
       datasetId: Number(f.datasetId),
       multi: f.multi !== false,
+      range: f.range === true,
+      preset: ["off", "today", "week", "month"].includes(f.preset) ? f.preset : "yesterday",
+      scope: Array.isArray(f.scope) ? f.scope.map(Number).filter(Number.isInteger) : [],
+      description: String(f.description || ""),
+      required: !!f.required,
+      initial: String(f.initial || ""),
+      sort: String(f.sort || "auto"),
+      search: String(f.search || ""),
     }));
 }
 
@@ -642,14 +663,14 @@ function nativeFilterMirror(filters: DashFilter[]) {
     id: f.id,
     name: f.label,
     type: "NATIVE_FILTER",
-    filterType: "filter_select",
-    targets: [{ datasetId: f.datasetId, column: { name: f.column } }],
+    filterType: f.range ? "filter_time" : "filter_select",
+    targets: f.datasetId ? [{ datasetId: f.datasetId, column: { name: f.column } }] : [{}],
     controlValues: { multiSelect: f.multi !== false, enableEmptyFilter: false },
     defaultDataMask: { filterState: {}, extraFormData: {} },
     cascadeParentIds: [],
     scope: { rootPath: ["ROOT_ID"], excluded: [] },
     chartsInScope: [],
-    description: "",
+    description: f.description || "",
     cx: true,
   }));
 }
@@ -749,7 +770,9 @@ export const dashboards = {
     const { page: index, page_size: size } = paging(page, pageSize);
     const policies = actor.canManage ? null : await dashboardPolicies();
     // Viewers only see dashboards assigned to their role in Report Settings.
-    const assigned = actor.canManage ? null : await assignedDashboardIds(actor.roleId);
+    const assigned = actor.canManage ? null : new Set([
+      ...await assignedDashboardIds(actor.roleId), ...await userDashboardIds(actor.userId)
+    ]);
     if (!policies?.size && !assigned) {
       const res = await listPage(index, size);
       return { count: res?.count || 0, items: (res?.result || []).map(mapDashboardRow) };
@@ -780,9 +803,14 @@ export const dashboards = {
    */
   async reportFolders(actor: DashboardActor) {
     const [visible, folders] = await Promise.all([
-      dashboards.list(actor, true, null, 0, 500),
-      historicalFolders(actor.canManage ? null : actor.roleId ?? -1),
+      dashboards.list(actor, !actor.canManage, null, 0, 100),
+      historicalFolders(actor.canManage ? null : actor.roleId ?? -1, actor.userId),
     ]);
+    for (let page = 1; visible.items.length < visible.count; page++) {
+      const next = await dashboards.list(actor, !actor.canManage, null, page, 100);
+      if (!next.items.length) break;
+      visible.items.push(...next.items);
+    }
     const byId = new Map<number, any>(visible.items.map((d: any) => [Number(d.id), d]));
     const filed = new Set<number>();
     const tree = folders
@@ -790,11 +818,10 @@ export const dashboards = {
         const items = [...new Set(f.dashboardIds)].filter((id) => byId.has(id)).map((id) => byId.get(id));
         items.forEach((d) => filed.add(Number(d.id)));
         return { id: f.id, name: f.name, description: f.description, color: f.color, dashboards: items };
-      })
-      .filter((f) => f.dashboards.length > 0);
+      });
     return {
       folders: tree,
-      other: visible.items.filter((d: any) => !filed.has(Number(d.id))),
+      other: visible.items.filter((d: any) => d.published && !filed.has(Number(d.id))),
       canManage: actor.canManage,
     };
   },
@@ -803,8 +830,9 @@ export const dashboards = {
     const dash = await dashboardDefinition(id, actor);
     const chartRes = await ss.get(`/api/v1/dashboard/${id}/charts`).catch(() => ({ result: [] }));
     // Date filters show their values as dates (values themselves stay as Superset returns them).
-    const filters = await Promise.all((dash.access.canFilter ? dash.filters : []).map(async (f: DashFilter) =>
-      ({ ...f, temporal: (await temporalColumnNames(f.datasetId)).has(f.column) })));
+    const filters = await Promise.all((dash.access.canFilter ? dashboardControls(dash.filters) : []).map(async (f: DashFilter) =>
+      ({ ...f, defaults: f.range ? defaultDates(f.preset) : f.initial ? [f.initial] : [],
+        temporal: (await temporalColumnNames(f.datasetId)).has(f.column) })));
     return {
       ...dash,
       rules: undefined,
@@ -931,9 +959,10 @@ export const dashboards = {
     const dash = await dashboardDefinition(dashboardId, actor);
     if (!dash.access.canFilter) throw forbidden("You don't have permission to use filters on this dashboard");
     const f = dash.filters.find((x: DashFilter) => x.id === filterId);
-    if (!f) throw bad("Unknown filter");
+    if (!f || f.range) throw bad("Unknown value filter");
     // Dates newest first (today at the top); everything else A → Z.
-    const ascending = !(await temporalColumnNames(f.datasetId)).has(f.column);
+    const ascending = f.sort === "asc" || (f.sort === "auto" && !(await temporalColumnNames(f.datasetId)).has(f.column));
+    const count = { expressionType: "SQL", sqlExpression: "COUNT(*)", label: "count" };
     const res = await ss.post("/api/v1/chart/data", {
       datasource: { id: f.datasetId, type: "table" },
       force: false,
@@ -941,12 +970,12 @@ export const dashboards = {
         {
           columns: [f.column],
           extras: { where: await datasetWhere(f.datasetId, actor) },
-          metrics: [{ expressionType: "SQL", sqlExpression: "COUNT(*)", label: "count" }],
+          metrics: [count],
           filters: [
             ...(await securityFilters(f.datasetId, dash.rules)).map(({ column, op, value }) => ({ col: column, op, val: value })),
-            ...(search ? [{ col: f.column, op: "ILIKE", val: `%${search}%` }] : []),
+            ...[search, f.search].filter(Boolean).map(term => ({ col: f.column, op: "ILIKE", val: `%${term}%` })),
           ],
-          orderby: [[f.column, ascending]],
+          orderby: f.sort === "none" ? [] : [[f.sort?.startsWith("count") ? count : f.column, ascending || f.sort === "countAsc"]],
           row_limit: 1000,
         },
       ],
@@ -963,7 +992,7 @@ async function dashboardDefinition(id: number, actor: DashboardActor) {
   const grants = actor.canManage ? null : await getDashboardPolicy(dashboardUuid(d.uuid));
   const access = dashboardAccess(actor, grants);
   if (!access.canView) throw forbidden();
-  const rules = actor.canManage ? [] : await dashboardRules(id, actor.roleId);
+  const rules = actor.canManage ? [] : await dashboardRules(id, actor.roleId, actor.userId);
   const pos = parseJson(d.position_json, {});
   const cx = pos?.CX_LAYOUT;
   const { items, tabs, filters } = cx
@@ -997,16 +1026,41 @@ async function readDashboardChart(
   if (rawFilters?.length && !dash.access.canFilter) {
     throw forbidden("You don't have permission to use filters on this dashboard");
   }
-  const filters = (rawFilters ?? []).map((filter) => {
-    const configured = dash.filters.find(({ column }) => column === filter?.column);
-    if (!configured || filter.op !== "IN" || !Array.isArray(filter.value) || !filter.value.length ||
-        (configured.multi === false && filter.value.length > 1) ||
-        filter.value.some((value: unknown) => !["string", "number", "boolean"].includes(typeof value))) {
-      throw bad("Invalid dashboard filter");
+  const definitions = dashboardControls(dash.filters);
+  const filters: FilterSpec[] = [];
+  const ranges: {column: string; range: string}[] = [];
+  const input = (rawFilters ?? []) as any[];
+  const matches = (f: DashFilter, item: any) => item?.id ? f.id === item.id : !f.range && f.column === item?.column;
+  if (input.some(item => !definitions.some(f => matches(f, item)))) throw bad("Unknown dashboard filter");
+  for (const f of definitions) {
+    if (f.scope?.length && !f.scope.includes(chartId)) continue;
+    const item = input.find(i => matches(f, i));
+    const value = item ? item.value : f.range ? defaultDates(f.preset) : f.initial ? [f.initial] : [];
+    if (!Array.isArray(value) || (f.required && !value.some(v => String(v).trim())) ||
+        value.some(v => !["string", "number", "boolean"].includes(typeof v))) throw bad("Invalid dashboard filter");
+    if (f.range) {
+      if (value.length && (value.length !== 2 || value.some(v => typeof v !== "string" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(v) || !Number.isFinite(Date.parse(v)) ||
+          new Date(v).toISOString().slice(0, 10) !== v) || value[0] >= value[1])) throw bad("Invalid date range");
+      ranges.push({ column: f.column, range: value.join(" : ") });
+    } else if (value.length) {
+      if ((item && item.op !== "IN") || (f.multi === false && value.length > 1)) throw bad("Invalid dashboard filter");
+      filters.push({ column: f.column, op: "IN", value });
     }
-    return { column: configured.column, op: "IN", value: filter.value };
-  });
-  return charts.data(chartId, filters, includeSql, dash.actor, dash.rules);
+  }
+  return charts.data(chartId, filters, includeSql, dash.actor, dash.rules, ranges);
+}
+
+function dashboardControls(filters: DashFilter[]): DashFilter[] {
+  if (filters.some(f => f.range)) return filters;
+  return [{ id: "__date", range: true, column: "", datasetId: 0, label: "Date range" }, ...filters];
+}
+
+function defaultDates(preset = "yesterday") {
+  if (preset === "off") return [];
+  const now = new Date();
+  const day = (offset: number) => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + offset)).toISOString().slice(0, 10);
+  return preset === "today" ? [day(0), day(1)] : [day(preset === "week" ? -7 : preset === "month" ? -30 : -1), day(0)];
 }
 
 

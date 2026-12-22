@@ -32,7 +32,7 @@ const supersetId = (d: any): number | null => {
 const isHistoricalFolder = (f: any) => !f.folder_type || f.folder_type === "all" || f.folder_type === "historical";
 
 /** Folders (with their Superset dashboard ids) for a role, or all folders when roleId is null. */
-export async function historicalFolders(roleId: number | null): Promise<FolderNode[]> {
+export async function historicalFolders(roleId: number | null, userId?: number): Promise<FolderNode[]> {
   const include = [{ model: models.folder_dashboard, as: "folder_dashboards", required: false }];
   let folders: any[];
   if (roleId === null) {
@@ -45,12 +45,19 @@ export async function historicalFolders(roleId: number | null): Promise<FolderNo
       include: [{ model: models.report_folder, as: "folder", where: { is_active: true }, required: true, include }],
     });
     folders = rows.map((r: any) => r.folder.toJSON()).sort((a: any, b: any) => String(a.name).localeCompare(String(b.name)));
+    const direct = await userReportGrants(userId);
+    if (direct.folders.length) {
+      const extra = await models.report_folder.findAll({ where: { id: direct.folders, is_active: true }, include });
+      for (const row of extra) if (!folders.some(f => f.id === row.id)) folders.push(row.toJSON());
+      folders.sort((a, b) => a.name.localeCompare(b.name));
+    }
   }
 
   const result: FolderNode[] = [];
   for (const f of folders) {
     if (!isHistoricalFolder(f)) continue;
-    const entries = await resolveFolderDashboards(f.folder_dashboards || [], models.dashboard, "historical");
+    const entries = await resolveFolderDashboards(f.folder_dashboards || [], models.dashboard, "historical",
+      { requireActive: roleId !== null });
     result.push({
       id: Number(f.id),
       name: f.name,
@@ -71,7 +78,7 @@ async function individualDashboardIds(roleId: number): Promise<number[]> {
 }
 
 // Never use the listing cache to decide whether a data request is unrestricted.
-export async function dashboardRules(id: number, roleId?: number) {
+export async function dashboardRules(id: number, roleId?: number, userId?: number) {
   if (!roleId) throw new GraphQLError("Missing report role");
   const rows = await models.role_dashboard.findAll({
     where: { role_id: roleId },
@@ -80,8 +87,37 @@ export async function dashboardRules(id: number, roleId?: number) {
   });
   const direct = rows.filter((row: any) => supersetId(row.dashboard) === Number(id));
   if (direct.length) return direct.flatMap((row: any) => reportRules(row.filters));
-  if ((await historicalFolders(roleId)).some(folder => folder.dashboardIds.includes(Number(id)))) return [];
+  if ((await historicalFolders(roleId, userId)).some(folder => folder.dashboardIds.includes(Number(id)))) return [];
+  if ((await userDashboardIds(userId)).has(Number(id))) return [];
   throw new GraphQLError("Dashboard access denied");
+}
+
+export async function userReportGrants(userId?: number): Promise<{folders:number[]; dashboards:number[]}> {
+  if (!userId) return { folders: [], dashboards: [] };
+  const rows = await models.user_report_access.findAll({ where: {user_id: userId}, raw: true });
+  return {
+    folders: rows.map((r:any) => Number(r.folder_id)).filter(Boolean),
+    dashboards: rows.map((r:any) => Number(r.dashboard_id)).filter(Boolean),
+  };
+}
+
+export async function userDashboardIds(userId?: number) {
+  const direct = await userReportGrants(userId);
+  const ids = new Set<number>();
+  if (direct.folders.length) {
+    const folders = await historicalFolders(-1, userId);
+    folders.forEach(folder => folder.dashboardIds.forEach(id => ids.add(id)));
+  }
+  if (direct.dashboards.length) {
+    const rows = await models.dashboard.findAll({ where: {
+      id: direct.dashboards, is_active: true, dashboard_type: "historical", source: "superset"
+    } });
+    for (const row of rows) {
+      const id = supersetId(row);
+      if (id) ids.add(id);
+    }
+  }
+  return ids;
 }
 
 const CACHE_MS = 15_000;

@@ -1,5 +1,6 @@
 import { supersetHealth } from "../../utils/bi-studio/superset-api";
-import models from "../../models";
+import models, { sequelize } from "../../models";
+import { historicalFolders, userReportGrants, clearReportAccessCache } from "../../utils/bi-studio/report-access";
 import { compileClause, validateRule } from "../../utils/bi-studio/row-policy";
 import { listRules } from "../../utils/bi-studio/row-rules";
 import {
@@ -38,6 +39,13 @@ async function datasetOptions() {
 
 const biStudioResolver = {
   Query: {
+    biUserReports: async (_: any, { userId }: any) => ({
+      users: await models.user.findAll({ attributes: ["id", "first_name", "last_name", "email"], raw: true, order: [["first_name", "ASC"]] }),
+      folders: (await historicalFolders(null)).map(({ id, name }) => ({ id, name })),
+      reports: await models.dashboard.findAll({ attributes: ["id", "name"], raw: true,
+        where: { is_active: true, source: "superset", dashboard_type: "historical" }, order: [["name", "ASC"]] }),
+      selected: await userReportGrants(userId),
+    }),
     biRowRules: async () => ({
       datasets: await datasetOptions(),
       rules: await listRules(),
@@ -82,6 +90,24 @@ const biStudioResolver = {
   },
 
   Mutation: {
+    biSaveUserReports: async (_: any, { userId, folders, dashboards }: {userId:number; folders:number[]; dashboards:number[]}) => {
+      const folderIds = [...new Set(folders)];
+      const reportIds = [...new Set(dashboards)];
+      await sequelize.transaction(async transaction => {
+        const user = await models.user.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
+        if (!user || await models.report_folder.count({ transaction, where: {
+          id: folderIds, is_active: true, folder_type: ["all", "historical"]
+        } }) !== folderIds.length || await models.dashboard.count({ transaction, where: {
+          id: reportIds, is_active: true, source: "superset", dashboard_type: "historical"
+        } }) !== reportIds.length) throw new Error("The selected user or report is no longer available");
+        await models.user_report_access.destroy({ where: { user_id: userId }, transaction });
+        await models.user_report_access.bulkCreate([
+          ...folderIds.map(folder_id => ({ user_id: userId, folder_id })),
+          ...reportIds.map(dashboard_id => ({ user_id: userId, dashboard_id })),
+        ], { transaction });
+      });
+      return true;
+    },
     biSaveRowRule: async (_: any, { id, input }: any) => {
       const rule = validateRule(input);
       for (const dataset of rule.datasets) {
@@ -92,6 +118,13 @@ const biStudioResolver = {
         if (ids.length && await model.count({ where: { id: ids } }) !== ids.length)
           throw new Error("A selected role or user no longer exists");
       }
+      if (id < 0) {
+        const existing = await models.legacy_bi_rule.findByPk(-id);
+        if (!existing) throw new Error("Rule no longer exists");
+        const { name, datasets: datasetIds, roles: roleIds, users: userIds, ...rest } = rule;
+        await existing.update({ name, definition: JSON.stringify({ ...rest, datasetIds, roleIds, userIds }) });
+        return true;
+      }
       const definition = JSON.stringify(rule);
       if (id == null) await models.bi_row_rule.create({ definition });
       else {
@@ -101,7 +134,9 @@ const biStudioResolver = {
       }
       return true;
     },
-    biDeleteRowRule: async (_: any, { id }: any) => !!(await models.bi_row_rule.destroy({ where: { id } })),
+    biDeleteRowRule: async (_: any, { id }: any) => id < 0
+      ? !!(await models.legacy_bi_rule.destroy({ where: { id: -id } }))
+      : !!(await models.bi_row_rule.destroy({ where: { id } })),
     biTestDatabase: (_: any, { input }: any) => databases.test(input || {}),
     biSaveDatabase: (_: any, { id, input }: any) => databases.save(id, input || {}),
     biDeleteDatabase: (_: any, { id }: any) => databases.remove(id),
@@ -116,7 +151,14 @@ const biStudioResolver = {
     biSaveChart: (_: any, { id, input }: any, ctx: any) => charts.save(id, input || {}, chartActor(ctx)),
     biDeleteChart: (_: any, { id }: any) => charts.remove(id),
 
-    biSaveDashboard: (_: any, { id, input }: any) => dashboards.save(id, input || {}),
+    biSaveDashboard: async (_: any, { id, input }: any) => {
+      const saved = await dashboards.save(id, input || {});
+      await models.dashboard.update({ name: saved.title, is_active: saved.published }, {
+        where: { source: "superset", dashboard_type: "historical", slug: String(saved.id) },
+      });
+      clearReportAccessCache();
+      return saved;
+    },
     biDeleteDashboard: (_: any, { id }: any) => dashboards.remove(id),
     biSaveDashboardPermissions: (_: any, { id, restricted, grants }: { id: number; restricted: boolean; grants: RoleGrant[] }) =>
       dashboards.savePermissions(id, restricted, grants),

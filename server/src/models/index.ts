@@ -163,6 +163,15 @@ sequelize.define("bi_row_rule", {
 RoleDashboardModel(sequelize);
 ReportFolderModel(sequelize);
 RoleFolderModel(sequelize);
+// Existing installations may also have the earlier RLS storage format.
+sequelize.define("legacy_bi_rule", {
+  name: DataTypes.STRING(120), definition: DataTypes.TEXT,
+}, { tableName: "bi_rls_rules", underscored: true });
+sequelize.define("user_report_access", {
+  user_id: { type: DataTypes.INTEGER, allowNull: false },
+  folder_id: DataTypes.INTEGER,
+  dashboard_id: DataTypes.INTEGER,
+}, { tableName: "user_report_access", timestamps: false });
 FolderDashboardModel(sequelize);
 
 AnalyticsDashboardFolderModel(sequelize);

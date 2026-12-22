@@ -43,7 +43,13 @@ test("BI chart requests and guest tokens use the same dataset policy", async () 
   const requests = [];
   const config = rule({clause: "owner_id = {{ current_user_id() }}"});
   const stubs = {
-    "./src/models": {bi_row_rule: {findAll: async () => [{id: 1, definition: JSON.stringify(config)}]}},
+    "./src/models": {
+      sequelize: {getQueryInterface: () => ({tableExists: async () => true})},
+      legacy_bi_rule: {findAll: async () => [{id: 1, name: "Previous rule", definition: JSON.stringify({
+        type: "Regular", roleIds: [actor.roleId], userIds: [], datasetIds: [7], clause: "team = 2"
+      })}]},
+      bi_row_rule: {findAll: async () => [{id: 1, definition: JSON.stringify(config)}]}
+    },
     "./src/utils/bi-studio/report-access": {},
     "./src/utils/bi-studio/superset-api": {ss: {
       get: async () => ({result: {columns: []}}),
@@ -59,7 +65,7 @@ test("BI chart requests and guest tokens use the same dataset policy", async () 
   await preview(5, {...actor, userId: 19});
   await preview(5, {...actor, roleId: 4});
   assert.deepEqual(requests.map(r => r.queries[0].extras.where), ["((owner_id = 17))", "", "((owner_id = 19))", ""]);
-  assert.deepEqual(await guestRules(actor), [{dataset: 5, clause: "((owner_id = 17))"}]);
+  assert.deepEqual(await guestRules(actor), [{dataset: 5, clause: "((owner_id = 17))"}, {dataset:7, clause:"((team = 2))"}]);
   await assert.rejects(preview(5, {}));
   assert.equal(requests.length, 4);
 });

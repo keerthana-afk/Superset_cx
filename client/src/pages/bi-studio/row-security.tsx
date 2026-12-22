@@ -15,7 +15,7 @@ type Rule = {
 type Option = { label: string; value: number };
 const blank: Rule = { name: "", type: "Regular", datasets: [], roles: [], users: [], clause: "" };
 
-export default function RowSecurity() {
+export default function RowSecurity({ embedded = false }: { embedded?: boolean } = {}) {
   const { data, loading, error, refetch } = useQuery(LIST, { fetchPolicy: "no-cache" });
   const [save, saving] = useMutation(SAVE);
   const [remove, removing] = useMutation(REMOVE);
@@ -55,9 +55,10 @@ export default function RowSecurity() {
   const select = (options: Option[]) => <Select mode="multiple" showSearch allowClear
     optionFilterProp="label" options={options} placeholder="Select …" maxTagCount="responsive" />;
 
-  return <StudioShell title="Row-Level Security" actions={
+  const actions = (
     <Button type="primary" icon={<PlusOutlined />} disabled={!result} onClick={() => open(blank)}>Add Rule</Button>
-  }>
+  );
+  const body = <>
     <div className="bi-card p-3">
       <p>Rules limit rows across reports using the selected datasets. They do not grant dashboard access or restrict SQL Lab.</p>
       {error && <Alert type="error" showIcon message={error.message} action={<Button onClick={() => refetch()}>Retry</Button>} />}
@@ -112,5 +113,6 @@ export default function RowSecurity() {
       </Form>
       {problem && <Alert type="error" showIcon message={problem} />}
     </Modal>
-  </StudioShell>;
+  </>;
+  return embedded ? <><div className="text-end mb-2">{actions}</div>{body}</> : <StudioShell title="Row-Level Security" actions={actions}>{body}</StudioShell>;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
-import { Alert, Button, Empty, Form, Input, Modal, Select, Spin, Switch, Tabs, Tag, message } from "antd";
+import { Alert, Button, Empty, Form, Input, Modal, Radio, Select, Spin, Switch, Tabs, Tag, message } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import StudioShell, { gqlError } from "./studio-shell";
 import { DashFilter, DashboardGrid, DashboardTab, LayoutItem } from "./components/dashboard-grid";
@@ -56,6 +56,7 @@ export default function BiDashboardEditor() {
   const [cssOpen, setCssOpen] = useState(false);
   const [chartSearch, setChartSearch] = useState("");
   const [filterModal, setFilterModal] = useState(false);
+  const [editingFilter, setEditingFilter] = useState<DashFilter>();
   const [knownNames, setKnownNames] = useState<Map<number, string>>(new Map());
   const [prefs, setPrefs] = useState(readPrefs);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
@@ -348,17 +349,17 @@ export default function BiDashboardEditor() {
 
           <div className="bi-section-title flex justify-between items-center">
             <span>Filters</span>
-            <Button size="small" type="link" onClick={() => setFilterModal(true)}>
+            <Button size="small" type="link" onClick={() => { setEditingFilter(undefined); setFilterModal(true); }}>
               + Add
             </Button>
           </div>
-          {filters.length === 0 && <div className="text-xs text-gray-400">No dashboard filters</div>}
+          {!filters.some(f => f.range) && <div className="text-xs text-gray-500">Yesterday applies automatically. Add a time range to customize or disable it.</div>}
           {filters.map((f) => (
             <div key={f.id} className="flex items-center justify-between text-sm border rounded px-2 py-1">
-              <span className="truncate">
+              <Button type="link" size="small" className="truncate" onClick={() => { setEditingFilter(f); setFilterModal(true); }}>
                 <i className="ti ti-filter me-1 text-gray-400" />
-                {f.label} <span className="text-gray-400">({f.column})</span>
-              </span>
+                {f.label} <span className="text-gray-400">({f.column || "Automatic"})</span>
+              </Button>
               <Button size="small" type="text" danger icon={<i className="ti ti-x" />} onClick={() => setFilters((s) => s.filter((x) => x.id !== f.id))} />
             </div>
           ))}
@@ -461,9 +462,15 @@ export default function BiDashboardEditor() {
       )}
       {filterModal && (
         <FilterModal
+          existing={editingFilter}
+          chartIds={Array.from(new Set(items.flatMap(it => it.chartId ? [it.chartId] : [])))}
+          charts={allCharts}
           onClose={() => setFilterModal(false)}
           onAdd={(f) => {
-            setFilters((s) => [...s, f]);
+            setFilters(s => {
+              if (editingFilter) return s.map(x => x.id === editingFilter.id ? f : x);
+              return [...s.filter(x => !(f.range && x.id === "__date")), f];
+            });
             setFilterModal(false);
           }}
         />
@@ -487,8 +494,12 @@ function ChartRow({ chart, added, showDataset, onAdd }: { chart: any; added: boo
   );
 }
 
-function FilterModal({ onClose, onAdd }: { onClose: () => void; onAdd: (f: DashFilter) => void }) {
+function FilterModal({ onClose, onAdd, existing, chartIds, charts }: {
+  onClose: () => void; onAdd: (f: DashFilter) => void; existing?: DashFilter; chartIds: number[]; charts: any[];
+}) {
   const [form] = Form.useForm();
+  const range = Form.useWatch("range", form);
+  const required = Form.useWatch("required", form);
   const datasetId = Form.useWatch("datasetId", form);
   const { data: dsList } = useQuery(BI_DATASETS, { variables: { pageSize: 500 } });
   const { data: ds } = useQuery(BI_DATASET, { variables: { id: datasetId }, skip: !datasetId });
@@ -496,35 +507,70 @@ function FilterModal({ onClose, onAdd }: { onClose: () => void; onAdd: (f: DashF
   return (
     <Modal
       open
-      title="Add dashboard filter"
+      title={existing ? "Edit dashboard filter" : "Add dashboard filter"}
       onCancel={onClose}
       onOk={async () => {
         const v = await form.validateFields();
-        onAdd({ id: uid(), label: v.label || v.column, column: v.column, datasetId: v.datasetId, multi: v.multi !== false });
+        onAdd({ ...v, datasetId: v.datasetId || 0, column: v.column || "",
+          id: existing && existing.id !== "__date" ? existing.id : uid(),
+          label: v.label || v.column || "Date range", multi: v.multi !== false });
       }}
-      okText="Add"
+      okText="Save filter"
     >
       <p className="text-gray-500 text-sm">
-        The filter applies to every chart on the dashboard whose dataset has a column with this name. Values are loaded from the selected dataset.
+        {range ? "Automatic uses each chart’s time column or the only date column in its dataset. Choose a dataset to specify a time column." :
+          "Values come from the selected dataset. The filter applies to charts with a matching column."}
       </p>
-      <Form form={form} layout="vertical" initialValues={{ multi: true }}>
-        <Form.Item name="datasetId" label="Values from dataset" rules={[{ required: true }]}>
+      <Form form={form} layout="vertical" initialValues={{ multi: true, range: false, preset: "yesterday", sort: "auto", ...existing,
+        datasetId: existing?.datasetId || undefined, column: existing?.column || undefined }}>
+        <Tabs items={[{key: "settings", label: "Settings", children: <>
+        <Form.Item name="range" label="Filter type">
+          <Radio.Group onChange={() => form.setFieldValue("column", undefined)}>
+            <Radio value={false}>Value</Radio>
+            <Radio value={true}>Time range</Radio>
+          </Radio.Group>
+        </Form.Item>
+        <Form.Item name="datasetId" label="Dataset" rules={[{ required: !range }]}>
           <Select
+            allowClear={range}
+            placeholder={range ? "Automatic" : "Select a dataset"}
             showSearch
             optionFilterProp="label"
             options={(dsList?.biDatasets?.items || []).map((d: any) => ({ value: d.id, label: d.name }))}
             onChange={() => form.setFieldValue("column", undefined)}
           />
         </Form.Item>
-        <Form.Item name="column" label="Column" rules={[{ required: true }]}>
-          <Select showSearch options={(ds?.biDataset?.columns || []).map((c: any) => ({ value: c.name, label: c.name }))} />
+        <Form.Item name="column" hidden={range && !datasetId} label={range ? "Time column" : "Column"} rules={[{ required: !range || !!datasetId }]}>
+          <Select showSearch options={(ds?.biDataset?.columns || []).filter((c: any) => !range || c.isTemporal).map((c: any) => ({ value: c.name, label: c.name }))} />
         </Form.Item>
         <Form.Item name="label" label="Label">
           <Input placeholder="Shown above the filter" />
         </Form.Item>
+        <Form.Item name="description" label="Description"><Input.TextArea rows={2} /></Form.Item>
+        <Form.Item name="required" label="Filter value is required" valuePropName="checked"><Switch /></Form.Item>
+        {range ? <Form.Item name="preset" label="Default time range" rules={[{ validator: (_, value) =>
+          required && value === "off" ? Promise.reject(new Error("Choose a required default")) : Promise.resolve() }]}>
+          <Select options={[
+            {value:"off", label:"Disabled (all dates)"}, {value:"yesterday", label:"Yesterday"},
+            {value:"today", label:"Today"}, {value:"week", label:"Last 7 complete days"}, {value:"month", label:"Last 30 complete days"}
+          ]} />
+        </Form.Item> : <>
+        <Form.Item name="initial" label="Default value" rules={[{required: !!required, whitespace:true}]}><Input /></Form.Item>
+        <Form.Item name="search" label="Pre-filter available values"><Input placeholder="Contains text" /></Form.Item>
+        <Form.Item name="sort" label="Sort filter values"><Select options={[
+          {value:"auto",label:"Automatic"}, {value:"none",label:"Unsorted"}, {value:"asc",label:"Value ascending"},
+          {value:"desc",label:"Value descending"}, {value:"countAsc",label:"Row count ascending"}, {value:"countDesc",label:"Row count descending"}
+        ]} /></Form.Item>
         <Form.Item name="multi" label="Allow multiple values" valuePropName="checked">
           <Switch />
         </Form.Item>
+        </>}
+        </>}, {key:"scope", label:"Scoping", forceRender:true, children:
+          <Form.Item name="scope" label="Apply to charts">
+            <Select mode="multiple" allowClear placeholder="All compatible charts" options={chartIds.map(id => ({
+              value:id, label:charts.find(c => c.id === id)?.name || "Chart " + id
+            }))} />
+          </Form.Item>}]} />
       </Form>
     </Modal>
   );

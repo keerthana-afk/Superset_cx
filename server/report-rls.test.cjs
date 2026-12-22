@@ -25,6 +25,8 @@ test("individual rules take precedence and revoked access is checked again", asy
   const models = {
     role_dashboard: {findAll: async ({where}) => where.role_id === 7 ? assignments : []},
     role_folder: {findAll: async () => folders},
+    user_report_access: {findAll: async ({where}) => where.user_id === 19 ? [{dashboard_id: 3}] : []},
+    dashboard: {findAll: async () => [{source:"superset",slug:"42"}]},
   };
   const stubs = {
     "./src/models": models,
@@ -33,9 +35,12 @@ test("individual rules take precedence and revoked access is checked again", asy
   for (const [name, exports] of Object.entries(stubs)) require.cache[require.resolve(name)] = {loaded:true, exports};
   const { dashboardRules } = require("./src/utils/bi-studio/report-access");
   assert.deepEqual(await dashboardRules(42, 7), rules);
+  assert.deepEqual(await dashboardRules(42, 7, 19), rules);
   assert.deepEqual(await dashboardRules(42, 8), []);
   assignments = [];
   folders = [];
   await assert.rejects(dashboardRules(42, 7));
+  assert.deepEqual(await dashboardRules(42, 7, 19), []);
+  await assert.rejects(dashboardRules(42, 7, 20));
   await assert.rejects(dashboardRules(42));
 });

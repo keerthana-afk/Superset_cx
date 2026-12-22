@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLazyQuery, useQuery } from "@apollo/client";
-import { Alert, Button, Empty, Select, Spin, Tabs, Tag } from "antd";
+import { Alert, Button, DatePicker, Empty, Select, Spin, Tabs, Tag } from "antd";
+import dayjs from "dayjs";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import StudioShell, { gqlError, useBiStatus } from "./studio-shell";
 import { DashFilter, DashboardGrid, DashboardTab, LayoutItem } from "./components/dashboard-grid";
@@ -19,6 +20,11 @@ const REFRESH_OPTIONS = [
 ];
 
 export default function BiDashboardView({ viewOnly = false }: { viewOnly?: boolean }) {
+  const { id } = useParams();
+  return <DashboardContent key={id} viewOnly={viewOnly} />;
+}
+
+function DashboardContent({ viewOnly }: { viewOnly: boolean }) {
   const { id } = useParams();
   const dashboardId = Number(id);
   const navigate = useNavigate();
@@ -52,8 +58,7 @@ export default function BiDashboardView({ viewOnly = false }: { viewOnly?: boole
   const filterPayload = useMemo(
     () =>
       (dash?.filters || [])
-        .filter((f: DashFilter) => applied[f.id]?.length)
-        .map((f: DashFilter) => ({ column: f.column, op: "IN", value: applied[f.id] })),
+        .map((f: DashFilter) => ({ id: f.id, column: f.column, op: f.range ? "RANGE" : "IN", value: applied[f.id] ?? f.defaults ?? [] })),
     [dash, applied],
   );
 
@@ -138,21 +143,25 @@ export default function BiDashboardView({ viewOnly = false }: { viewOnly?: boole
                   key={f.id}
                   dashboardId={dashboardId}
                   filter={f}
-                  value={values[f.id] || []}
+                  value={values[f.id] ?? f.defaults ?? []}
                   onChange={(v) => setValues((s) => ({ ...s, [f.id]: v }))}
                 />
               ))}
-              <Button type="primary" disabled={!dirty} onClick={() => setApplied(values)}>
+              <Button type="primary" disabled={!dirty || dash.filters.some((f: DashFilter) => f.required && !(values[f.id] ?? f.defaults)?.length)} onClick={() => setApplied(values)}>
                 Apply
               </Button>
+              <Button onClick={() => {
+                const cleared = Object.fromEntries(dash.filters.map((f: DashFilter) => [f.id, f.required ? f.defaults : []]));
+                setValues(cleared);
+                setApplied(cleared);
+              }}>Clear</Button>
               <Button
-                disabled={!Object.values(applied).some((v) => v?.length) && !Object.values(values).some((v) => v?.length)}
                 onClick={() => {
                   setValues({});
                   setApplied({});
                 }}
               >
-                Clear
+                Reset to defaults
               </Button>
             </div>
           )}
@@ -189,10 +198,21 @@ function FilterControl({
   const options = values.map((v: any) => ({ value: v, label: temporal ? formatDateValue(v, undefined, dateFormat) : String(v) }));
   return (
     <div style={{ minWidth: 200 }}>
-      <div className="text-xs font-semibold text-gray-500 mb-1">{filter.label}</div>
-      <Select
+      <div className="text-xs font-semibold text-gray-500 mb-1" title={filter.description}>{filter.label}{filter.required && " *"}</div>
+      {filter.range ? <DatePicker.RangePicker
+        allowClear={!filter.required}
+        format="YYYY-MM-DD"
+        value={value.length ? [dayjs(value[0]), dayjs(value[1]).subtract(1, "day")] : null}
+        presets={[
+          { label: "Yesterday", value: [dayjs().subtract(1, "day"), dayjs().subtract(1, "day")] },
+          { label: "Today", value: [dayjs(), dayjs()] },
+          { label: "Last 7 complete days", value: [dayjs().subtract(7, "day"), dayjs().subtract(1, "day")] },
+          { label: "Last 30 complete days", value: [dayjs().subtract(30, "day"), dayjs().subtract(1, "day")] },
+        ]}
+        onChange={dates => onChange(dates?.[0] && dates[1] ? [dates[0].format("YYYY-MM-DD"), dates[1].add(1, "day").format("YYYY-MM-DD")] : [])}
+      /> : <Select
         mode={filter.multi === false ? undefined : "multiple"}
-        allowClear
+        allowClear={!filter.required}
         showSearch
         optionFilterProp="label"
         className="w-full"
@@ -204,7 +224,7 @@ function FilterControl({
         onDropdownVisibleChange={(open) => open && !data && load({ variables: { dashboardId, filterId: filter.id } })}
         options={options}
         maxTagCount="responsive"
-      />
+      />}
     </div>
   );
 }

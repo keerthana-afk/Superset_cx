@@ -27,7 +27,11 @@ export type LayoutItem = {
 };
 
 /** `temporal` (set by the server when loading) marks a date column: values are shown as dates. */
-export type DashFilter = { id: string; label: string; column: string; datasetId: number; multi?: boolean; temporal?: boolean };
+export type DashFilter = {
+  id: string; label: string; column: string; datasetId: number; multi?: boolean; temporal?: boolean;
+  range?: boolean; defaults?: any[]; required?: boolean; description?: string; preset?: string;
+  scope?: number[]; initial?: string; search?: string; sort?: string;
+};
 
 export const ROW_HEIGHT = 40;
 
@@ -137,7 +141,7 @@ export function DashboardGrid({
                     <>
                       {canEditCharts && it.chartId && (
                         <Link className="ant-btn ant-btn-text ant-btn-sm ant-btn-icon-only" to={chartEditPath(it.chartId)}
-                          target="_blank" rel="noopener noreferrer" title="Edit chart (opens in a new tab)" aria-label={`Edit chart: ${title}`}>
+                          title="Edit chart" aria-label={`Edit chart: ${title}`}>
                           <i className="ti ti-edit" />
                         </Link>
                       )}

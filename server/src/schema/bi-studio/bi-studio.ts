@@ -34,6 +34,7 @@ const BiStudioSchema = gql`
 
   extend type Query {
     biRowRules: JSON! @auth(requires: ["manageDashboardReports"])
+    biUserReports(userId: Int): JSON! @auth(requires: ["manageDashboardReports"])
     biStatus: JSON @auth(requires: ["viewDashboardReports", "manageDashboardReports"])
 
     # Data sources
@@ -67,6 +68,7 @@ const BiStudioSchema = gql`
 
   extend type Mutation {
     biSaveRowRule(id: Int, input: JSON!): Boolean! @auth(requires: ["manageDashboardReports"])
+    biSaveUserReports(userId: Int!, folders: [Int!]!, dashboards: [Int!]!): Boolean! @auth(requires: ["manageDashboardReports"])
     biDeleteRowRule(id: Int!): Boolean! @auth(requires: ["manageDashboardReports"])
     biTestDatabase(input: JSON!): JSON @auth(requires: ["manageDashboardReports"])
     biSaveDatabase(id: Int, input: JSON!): JSON @auth(requires: ["manageDashboardReports"])
